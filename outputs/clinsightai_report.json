@@ -1,0 +1,349 @@
+{
+  "clinic_summary": {
+    "overall_rating_mean": 3.56,
+    "total_reviews_analyzed": 1720,
+    "themes_discovered": 9,
+    "primary_risk_themes": [
+      "Other: clinician, clinician services, coneurology",
+      "Other: blue, blue cross, blue shield",
+      "Other: appointment, available, ave",
+      "Doctor Competence & Diagnosis"
+    ],
+    "primary_growth_drivers": [
+      "Other: 2024top, 2024top nation, 2025",
+      "Other: american, american board, applicable",
+      "Other: 100, 100 star0, 1withwritten"
+    ],
+    "model_performance": {
+      "accuracy": 0.88,
+      "f1_score": 0.819,
+      "auc_roc": 0.963,
+      "cv_f1_mean": 0.752,
+      "cv_f1_std": 0.02
+    }
+  },
+  "theme_analysis": [
+    {
+      "cluster_id": 0,
+      "theme": "Other: 2024top, 2024top nation, 2025",
+      "review_count": 48,
+      "frequency_percentage": 2.79,
+      "average_rating": 3.589,
+      "rating_impact": 0.025,
+      "evidence_samples": [
+        "HCA HealthONE SKY Ridge10101 Ridgegate PkwyLone Tree, CO 80124Recipient of50hospitalawardsAmerica's 50 Best Hospitals Award2026Top in the nation for providing excellence in patient safety by preventing infections, medical errors, and other preventable complicationsAmerica's 100 Best Hospitals Award2026, 2025, 2024Top in the nation for providing excellence in patient safety by preventing infections, medical errors, and other preventable complicationsView all awardsHow patients felt about the care they received at this hospital.81%Patients said they were given information about recovering at home4%lowerthan the national average75%Patients said that doctors always listened to them and explained things well1%lowerthan the national averageView all patient feedback",
+        "America's 50 Best Hospitals Award2026Top in the nation for providing excellence in patient safety by preventing infections, medical errors, and other preventable complicationsAmerica's 100 Best Hospitals Award2026, 2025, 2024Top in the nation for providing excellence in patient safety by preventing infections, medical errors, and other preventable complicationsView all awards",
+        "How patients felt about the care they received at this hospital.81%Patients said they were given information about recovering at home4%lowerthan the national average75%Patients said that doctors always listened to them and explained things well1%lowerthan the national averageView all patient feedback"
+      ],
+      "why_identified": "This theme was identified because 48 reviews (2.8% of all reviews) clustered together semantically. Reviews in this group average 3.6 stars vs the overall average of 3.6 stars (above average by 0.02 stars).",
+      "ml_importance": 0.0014632543438245714,
+      "risk_score": 0.0001,
+      "confidence_score": 0.428,
+      "suggested_kpis": [
+        "Patient satisfaction score (1-10)",
+        "Complaint volume (monthly)",
+        "Net Promoter Score (NPS)"
+      ]
+    },
+    {
+      "cluster_id": 1,
+      "theme": "Other: american, american board, applicable",
+      "review_count": 39,
+      "frequency_percentage": 2.27,
+      "average_rating": 3.667,
+      "rating_impact": 0.103,
+      "evidence_samples": [
+        "The Healthgrades Choice designation helps you understand the most important factors to consider when choosing a healthcare professional. This designation is earned based on four set standards.Above average experienceGood hospital qualityGood patient ratingsNo healthcare sanctions",
+        "The Healthgrades Choice designation helps you understand the most important factors to consider when choosing a healthcare professional. This designation is earned based on four set standards.",
+        "Specialties*Rheumatology*Healthgrades does not verify qualifications for medical specialties. Please verify your provider's specialty and qualifications directly with your provider and applicable medical board."
+      ],
+      "why_identified": "This theme was identified because 39 reviews (2.3% of all reviews) clustered together semantically. Reviews in this group average 3.7 stars vs the overall average of 3.6 stars (above average by 0.10 stars).",
+      "ml_importance": 0.0017044781047886883,
+      "risk_score": 0.0004,
+      "confidence_score": 0.416,
+      "suggested_kpis": [
+        "Patient satisfaction score (1-10)",
+        "Complaint volume (monthly)",
+        "Net Promoter Score (NPS)"
+      ]
+    },
+    {
+      "cluster_id": 2,
+      "theme": "Other: clinician, clinician services, coneurology",
+      "review_count": 60,
+      "frequency_percentage": 3.49,
+      "average_rating": 3.095,
+      "rating_impact": -0.469,
+      "evidence_samples": [
+        "Explore More ProvidersView all specialtiesSpecialistsNearby Related SpecialistsNearby RheumatologistFamily MedicineInternal MedicineObstetrics & GynecologyCardiologyOrthopedic SurgeryGeneral SurgeryNeurologyGastroenterologyUrologyOncologyNeurosurgeryEndocrinology, Diabetes & MetabolismAcupunctureAddiction MedicineCardiologyEndocrinology, Diabetes & MetabolismFamily MedicineRheumatology, Denver CORheumatology, Aurora CORheumatology, Colorado Springs CORheumatology, Longmont CORheumatology, Englewood CORheumatology, Boulder CORheumatology, Greeley CORheumatology, Lafayette CORheumatology, Fort Collins CORheumatology, Wheat Ridge CO",
+        "Family MedicineInternal MedicineObstetrics & GynecologyCardiologyOrthopedic SurgeryGeneral SurgeryNeurologyGastroenterologyUrologyOncologyNeurosurgeryEndocrinology, Diabetes & MetabolismAcupunctureAddiction MedicineCardiologyEndocrinology, Diabetes & MetabolismFamily MedicineRheumatology, Denver CORheumatology, Aurora CORheumatology, Colorado Springs CORheumatology, Longmont CORheumatology, Englewood CORheumatology, Boulder CORheumatology, Greeley CORheumatology, Lafayette CORheumatology, Fort Collins CORheumatology, Wheat Ridge CO",
+        "Rheumatology, Denver CORheumatology, Aurora CORheumatology, Colorado Springs CORheumatology, Longmont CORheumatology, Englewood CORheumatology, Boulder CORheumatology, Greeley CORheumatology, Lafayette CORheumatology, Fort Collins CORheumatology, Wheat Ridge CO"
+      ],
+      "why_identified": "This theme was identified because 60 reviews (3.5% of all reviews) clustered together semantically. Reviews in this group average 3.1 stars vs the overall average of 3.6 stars (below average by 0.47 stars).",
+      "ml_importance": 0.00639800374946037,
+      "risk_score": 0.0105,
+      "confidence_score": 0.4,
+      "suggested_kpis": [
+        "Patient satisfaction score (1-10)",
+        "Complaint volume (monthly)",
+        "Net Promoter Score (NPS)"
+      ]
+    },
+    {
+      "cluster_id": 3,
+      "theme": "Other: 100, 100 star0, 1withwritten",
+      "review_count": 42,
+      "frequency_percentage": 2.44,
+      "average_rating": 3.905,
+      "rating_impact": 0.341,
+      "evidence_samples": [
+        "Likelihood to recommend Dr. Oparaeche3.740ratings,19withawritten review5 star68%68%4 star0%0%3 star0%0%2 star3%3%1 star30%30%Leave a reviewHow likely are you to recommendDr. Oparaeche?Definitely NotNoMaybeYesDefinitelySelect Rating",
+        "Overall Patient Satisfaction40responsesLikelihood of recommending Dr. Oparaeche to family and friends is 3.725 out of 5",
+        "Likelihood to recommend Dr. Yarnell4.223ratings,22withawritten review5 star78%78%4 star0%0%3 star0%0%2 star4%4%1 star17%17%Leave a reviewHow likely are you to recommendDr. Yarnell?Definitely NotNoMaybeYesDefinitelySelect Rating"
+      ],
+      "why_identified": "This theme was identified because 42 reviews (2.4% of all reviews) clustered together semantically. Reviews in this group average 3.9 stars vs the overall average of 3.6 stars (above average by 0.34 stars).",
+      "ml_importance": 0.004060259449698929,
+      "risk_score": 0.0034,
+      "confidence_score": 0.399,
+      "suggested_kpis": [
+        "Patient satisfaction score (1-10)",
+        "Complaint volume (monthly)",
+        "Net Promoter Score (NPS)"
+      ]
+    },
+    {
+      "cluster_id": 4,
+      "theme": "Other: accepting, accepting new, affiliated",
+      "review_count": 255,
+      "frequency_percentage": 14.83,
+      "average_rating": 3.877,
+      "rating_impact": 0.314,
+      "evidence_samples": [
+        "RheumatologistsCOEnglewood, CODr. Ndudi Oparaeche, MDHealthgrades ChoiceDr. Ndudi Oparaeche, MDRheumatology|30+ years of experience30+ years of experienceCall Now3.7 Star RatingBased on 40 reviews3.7Star Rating(40 reviews)ReviewSaveDr. Ndudi Oparaeche, MD is a rheumatologist in Englewood, CO and has over 30 years of experience in the medical field. Dr. Oparaeche has extensive experience in Osteoporosis & Screening. He graduated from University of Jos in 1992. He is affiliated with HCA HealthONE SKY Ridge. He is accepting new patients and telehealth appointments.3.7 Star RatingBased on 40 reviews3.7Star Rating(40 reviews)ReviewSave",
+        "Healthgrades ChoiceDr. Ndudi Oparaeche, MDRheumatology|30+ years of experience30+ years of experienceCall Now3.7 Star RatingBased on 40 reviews3.7Star Rating(40 reviews)ReviewSave",
+        "Dr. Ndudi Oparaeche, MDRheumatology|30+ years of experience30+ years of experienceCall Now3.7 Star RatingBased on 40 reviews3.7Star Rating(40 reviews)ReviewSave"
+      ],
+      "why_identified": "This theme was identified because 255 reviews (14.8% of all reviews) clustered together semantically. Reviews in this group average 3.9 stars vs the overall average of 3.6 stars (above average by 0.31 stars).",
+      "ml_importance": 0.014946674274636805,
+      "risk_score": 0.0696,
+      "confidence_score": 0.535,
+      "suggested_kpis": [
+        "Patient satisfaction score (1-10)",
+        "Complaint volume (monthly)",
+        "Net Promoter Score (NPS)"
+      ]
+    },
+    {
+      "cluster_id": 5,
+      "theme": "Other: blue, blue cross, blue shield",
+      "review_count": 99,
+      "frequency_percentage": 5.76,
+      "average_rating": 3.448,
+      "rating_impact": -0.116,
+      "evidence_samples": [
+        "Book with a nearby availablePediatricianPowered byDr. Marissa Catalan, MDPediatrics4.123 ratingsMcLaren Macomb-Clinton Township Pediatrics - 22500 Metropolitan Pkwy, Clinton Twp, MIMap Marker+Leaflet|OpenStreetMapcontributorsSoonest available-Monday, May 11View profile and bookDr. Urmila Revanth, MDPediatricsMcLaren Lapeer Region Medical Office Building - 1200 Barry Dr, Lapeer, MIMap Marker+Leaflet|OpenStreetMapcontributorsSoonest available-Friday, June 19View profile and bookDr. Matthew Hornik, DOPediatrics5.01 ratingZarminali Pediatrics - 6667 Orchard Lake Rd., West Bloomfield, MIMap Marker+Leaflet|OpenStreetMapcontributorsSoonest available-Monday, May 11View profile and book",
+        "Dr. Marissa Catalan, MDPediatrics4.123 ratingsMcLaren Macomb-Clinton Township Pediatrics - 22500 Metropolitan Pkwy, Clinton Twp, MIMap Marker+Leaflet|OpenStreetMapcontributorsSoonest available-Monday, May 11View profile and book",
+        "Dr. Marissa Catalan, MDPediatrics4.123 ratingsMcLaren Macomb-Clinton Township Pediatrics - 22500 Metropolitan Pkwy, Clinton Twp, MIMap Marker+Leaflet|OpenStreetMapcontributors"
+      ],
+      "why_identified": "This theme was identified because 99 reviews (5.8% of all reviews) clustered together semantically. Reviews in this group average 3.4 stars vs the overall average of 3.6 stars (below average by 0.12 stars).",
+      "ml_importance": 0.012689388026801161,
+      "risk_score": 0.0085,
+      "confidence_score": 0.453,
+      "suggested_kpis": [
+        "Patient satisfaction score (1-10)",
+        "Complaint volume (monthly)",
+        "Net Promoter Score (NPS)"
+      ]
+    },
+    {
+      "cluster_id": 6,
+      "theme": "Other: appointment, available, ave",
+      "review_count": 116,
+      "frequency_percentage": 6.74,
+      "average_rating": 2.949,
+      "rating_impact": -0.615,
+      "evidence_samples": [
+        "Know Before You GoExpand your knowledge with related news and articles.7 Must-Have Items for Your Migraine Attack ToolkitManaging Involuntary Laughing and Crying After Stroke7 Ways to Manage Chronic Pain With Multiple Sclerosis",
+        "7 Must-Have Items for Your Migraine Attack ToolkitManaging Involuntary Laughing and Crying After Stroke7 Ways to Manage Chronic Pain With Multiple Sclerosis",
+        "You May Also Like11 Complications of Migraine and How to Reduce Risk8 Tips for Alzheimers Disease Caregivers and FamiliesWhat Might Help Someone Stay Optimistic with Thyroid Eye Disease?"
+      ],
+      "why_identified": "This theme was identified because 116 reviews (6.7% of all reviews) clustered together semantically. Reviews in this group average 2.9 stars vs the overall average of 3.6 stars (below average by 0.61 stars).",
+      "ml_importance": 0.02475810699386633,
+      "risk_score": 0.1026,
+      "confidence_score": 0.424,
+      "suggested_kpis": [
+        "Patient satisfaction score (1-10)",
+        "Complaint volume (monthly)",
+        "Net Promoter Score (NPS)"
+      ]
+    },
+    {
+      "cluster_id": 7,
+      "theme": "Staff Attitude & Communication",
+      "review_count": 43,
+      "frequency_percentage": 2.5,
+      "average_rating": 4.026,
+      "rating_impact": 0.463,
+      "evidence_samples": [
+        "Internal Medicine DoctorsFLPalm Beach, FLDr. Vicki Britton, MDPatient Favorite AwardDr. Vicki Britton, MDInternal Medicine4.1 Star RatingBased on 33 reviews4.1Star Rating(33 reviews)ReviewSaveDr. Vicki Britton, MD is an internist in Palm Beach, FL. She is affiliated with medical facilities such as HCA Florida JFK Hospital and Good Samaritan Medical Center. She is accepting new patients and telehealth appointments.4.1 Star RatingBased on 33 reviews4.1Star Rating(33 reviews)ReviewSaveCampazzi Concierge Medicine440 Royal Palm Way Ste 100Palm Beach, FL 33480Show Phone Number",
+        "Dr. Vicki Britton, MD is an internist in Palm Beach, FL. She is affiliated with medical facilities such as HCA Florida JFK Hospital and Good Samaritan Medical Center. She is accepting new patients and telehealth appointments.4.1 Star RatingBased on 33 reviews4.1Star Rating(33 reviews)ReviewSaveCampazzi Concierge Medicine440 Royal Palm Way Ste 100Palm Beach, FL 33480Show Phone Number",
+        "Dr. Vicki Britton, MD is an internist in Palm Beach, FL. She is affiliated with medical facilities such as HCA Florida JFK Hospital and Good Samaritan Medical Center. She is accepting new patients and telehealth appointments."
+      ],
+      "why_identified": "This theme was identified because 43 reviews (2.5% of all reviews) clustered together semantically. Reviews in this group average 4.0 stars vs the overall average of 3.6 stars (above average by 0.46 stars).",
+      "ml_importance": 0.0036516221914995126,
+      "risk_score": 0.0042,
+      "confidence_score": 0.39,
+      "suggested_kpis": [
+        "Staff communication satisfaction score",
+        "Patient complaint rate per 1000 visits",
+        "Employee NPS (internal survey)",
+        "Mystery shopper rating: front desk"
+      ]
+    },
+    {
+      "cluster_id": 8,
+      "theme": "Doctor Competence & Diagnosis",
+      "review_count": 955,
+      "frequency_percentage": 55.52,
+      "average_rating": 3.53,
+      "rating_impact": -0.034,
+      "evidence_samples": [
+        "ReplyFlagHe did not REALLY listen to my husband or admit that not every condition fits a textbook definition. He seemed fine to just let my husband suffer. something which he could have prevented by re-prescribing the biologic that he had originally prescribed and had been helping quite a bit!More detailsHelpfulJ McGee Aug 11, 2021Post a ResponseAre you Dr. Oparaeche?YesNo",
+        "ReplyFlagHe did not REALLY listen to my husband or admit that not every condition fits a textbook definition. He seemed fine to just let my husband suffer. something which he could have prevented by re-prescribing the biologic that he had originally prescribed and had been helping quite a bit!More detailsHelpfulJ McGee Aug 11, 2021",
+        "He did not REALLY listen to my husband or admit that not every condition fits a textbook definition. He seemed fine to just let my husband suffer. something which he could have prevented by re-prescribing the biologic that he had originally prescribed and had been helping quite a bit!"
+      ],
+      "why_identified": "This theme was identified because 955 reviews (55.5% of all reviews) clustered together semantically. Reviews in this group average 3.5 stars vs the overall average of 3.6 stars (below average by 0.03 stars).",
+      "ml_importance": 0.06286230913903032,
+      "risk_score": 0.1187,
+      "confidence_score": 0.997,
+      "suggested_kpis": [
+        "Patient trust in physician score",
+        "Diagnostic accuracy rate (QA audits)",
+        "30-day readmission rate",
+        "Patient satisfaction: physician (HCAHPS)"
+      ]
+    }
+  ],
+  "improvement_roadmap": [
+    {
+      "priority": 1,
+      "theme": "Doctor Competence & Diagnosis",
+      "effort_bucket": "High-effort improvement",
+      "expected_rating_lift": 0.019,
+      "confidence": "Medium",
+      "recommendation": "Invest in structural improvement for 'Doctor Competence & Diagnosis'. Requires process redesign or capital investment. High impact when resolved: potential +0.02 star lift.",
+      "kpis_to_track": [
+        "Patient trust in physician score",
+        "Diagnostic accuracy rate (QA audits)",
+        "30-day readmission rate",
+        "Patient satisfaction: physician (HCAHPS)"
+      ]
+    },
+    {
+      "priority": 2,
+      "theme": "Other: appointment, available, ave",
+      "effort_bucket": "Quick win",
+      "expected_rating_lift": 0.041,
+      "confidence": "Medium",
+      "recommendation": "Address 'Other: appointment, available, ave' through targeted training and process review. Affects 6.7% of patients.",
+      "kpis_to_track": [
+        "Patient satisfaction score (1-10)",
+        "Complaint volume (monthly)",
+        "Net Promoter Score (NPS)"
+      ]
+    },
+    {
+      "priority": 3,
+      "theme": "Other: clinician, clinician services, coneurology",
+      "effort_bucket": "Quick win",
+      "expected_rating_lift": 0.016,
+      "confidence": "Medium",
+      "recommendation": "Address 'Other: clinician, clinician services, coneurology' through targeted training and process review. Affects 3.5% of patients.",
+      "kpis_to_track": [
+        "Patient satisfaction score (1-10)",
+        "Complaint volume (monthly)",
+        "Net Promoter Score (NPS)"
+      ]
+    },
+    {
+      "priority": 4,
+      "theme": "Other: blue, blue cross, blue shield",
+      "effort_bucket": "Quick win",
+      "expected_rating_lift": 0.007,
+      "confidence": "Medium",
+      "recommendation": "Address 'Other: blue, blue cross, blue shield' through targeted training and process review. Affects 5.8% of patients.",
+      "kpis_to_track": [
+        "Patient satisfaction score (1-10)",
+        "Complaint volume (monthly)",
+        "Net Promoter Score (NPS)"
+      ]
+    },
+    {
+      "priority": 5,
+      "theme": "Staff Attitude & Communication",
+      "effort_bucket": "Reinforce & monitor",
+      "expected_rating_lift": 0.0,
+      "confidence": "High",
+      "recommendation": "'Staff Attitude & Communication' is a growth driver averaging 4.0 stars. Protect and amplify this strength in marketing and operations.",
+      "kpis_to_track": [
+        "Staff communication satisfaction score",
+        "Patient complaint rate per 1000 visits",
+        "Employee NPS (internal survey)",
+        "Mystery shopper rating: front desk"
+      ]
+    },
+    {
+      "priority": 6,
+      "theme": "Other: 100, 100 star0, 1withwritten",
+      "effort_bucket": "Reinforce & monitor",
+      "expected_rating_lift": 0.0,
+      "confidence": "High",
+      "recommendation": "'Other: 100, 100 star0, 1withwritten' is a growth driver averaging 3.9 stars. Protect and amplify this strength in marketing and operations.",
+      "kpis_to_track": [
+        "Patient satisfaction score (1-10)",
+        "Complaint volume (monthly)",
+        "Net Promoter Score (NPS)"
+      ]
+    },
+    {
+      "priority": 7,
+      "theme": "Other: accepting, accepting new, affiliated",
+      "effort_bucket": "Reinforce & monitor",
+      "expected_rating_lift": 0.0,
+      "confidence": "High",
+      "recommendation": "'Other: accepting, accepting new, affiliated' is a growth driver averaging 3.9 stars. Protect and amplify this strength in marketing and operations.",
+      "kpis_to_track": [
+        "Patient satisfaction score (1-10)",
+        "Complaint volume (monthly)",
+        "Net Promoter Score (NPS)"
+      ]
+    },
+    {
+      "priority": 8,
+      "theme": "Other: american, american board, applicable",
+      "effort_bucket": "Reinforce & monitor",
+      "expected_rating_lift": 0.0,
+      "confidence": "High",
+      "recommendation": "'Other: american, american board, applicable' is a growth driver averaging 3.7 stars. Protect and amplify this strength in marketing and operations.",
+      "kpis_to_track": [
+        "Patient satisfaction score (1-10)",
+        "Complaint volume (monthly)",
+        "Net Promoter Score (NPS)"
+      ]
+    },
+    {
+      "priority": 9,
+      "theme": "Other: 2024top, 2024top nation, 2025",
+      "effort_bucket": "Reinforce & monitor",
+      "expected_rating_lift": 0.0,
+      "confidence": "High",
+      "recommendation": "'Other: 2024top, 2024top nation, 2025' is a growth driver averaging 3.6 stars. Protect and amplify this strength in marketing and operations.",
+      "kpis_to_track": [
+        "Patient satisfaction score (1-10)",
+        "Complaint volume (monthly)",
+        "Net Promoter Score (NPS)"
+      ]
+    }
+  ],
+  "generated_at": "2026-05-07T21:14:26.447146"
+}

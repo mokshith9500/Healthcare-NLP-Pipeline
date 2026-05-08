@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  clinsightai:
+    build: .
+    container_name: clinsightai-app
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+      - ./pipeline:/app/pipeline
+      - ./dashboard:/app/dashboard
+    restart: unless-stopped

@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClinsightAI — Healthcare Review Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg: #04070f;
+  --surface: #080d1a;
+  --surface2: #0c1220;
+  --border: rgba(255,255,255,0.07);
+  --border-bright: rgba(255,255,255,0.15);
+  --text: #e8edf5;
+  --text-muted: #4a5568;
+  --text-dim: #8892a4;
+  --accent: #00d4ff;
+  --accent2: #ff6b35;
+  --accent3: #7c3aed;
+  --danger: #ff3d3d;
+  --warn: #ffaa00;
+  --success: #00e676;
+  --glow: 0 0 40px rgba(0,212,255,0.15);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* GRID BACKGROUND */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* NOISE TEXTURE */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ── LAYOUT ── */
+.app { position: relative; z-index: 1; display: flex; flex-direction: column; min-height: 100vh; }
+
+/* ── TOPBAR ── */
+.topbar {
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(4,7,15,0.8);
+  backdrop-filter: blur(20px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo-mark {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, var(--accent), var(--accent3));
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(0,212,255,0.4);
+}
+.logo-text {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.3px;
+  color: var(--text);
+}
+.logo-sub {
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 1px;
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border: 1px solid rgba(0,230,118,0.3);
+  border-radius: 999px;
+  font-size: 10px;
+  color: var(--success);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.status-dot {
+  width: 6px; height: 6px;
+  background: var(--success);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.badge-winner {
+  padding: 4px 10px;
+  border: 1px solid rgba(255,107,53,0.4);
+  border-radius: 4px;
+  font-size: 10px;
+  color: var(--accent2);
+  letter-spacing: 0.5px;
+}
+.nav-tabs {
+  display: flex;
+  gap: 2px;
+}
+.nav-tab {
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-size: 11px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+  border: none;
+  background: none;
+}
+.nav-tab:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+.nav-tab.active { color: var(--accent); background: rgba(0,212,255,0.08); }
+
+/* ── HERO SECTION ── */
+.hero {
+  padding: 60px 40px 40px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: start;
+  border-bottom: 1px solid var(--border);
+}
+.hero-eyebrow {
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--accent);
+}
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -2px;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.hero-title span {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+}
+.hero-title .accent { color: var(--accent); -webkit-text-stroke: 0; }
+.hero-desc {
+  font-size: 13px;
+  color: var(--text-dim);
+  max-width: 520px;
+  margin-top: 16px;
+  line-height: 1.7;
+}
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+.tag {
+  padding: 4px 10px;
+  border: 1px solid var(--border-bright);
+  border-radius: 4px;
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 0.5px;
+}
+.hero-stat-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  min-width: 200px;
+}
+.hero-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.hero-stat:last-child { border-bottom: none; }
+.hero-stat-key { font-size: 10px; color: var(--text-muted); letter-spacing: 0.5px; }
+.hero-stat-val { font-size: 16px; font-weight: 500; color: var(--accent); }
+
+/* ── MAIN CONTENT ── */
+.main { display: flex; flex: 1; }
+.sidebar {
+  width: 240px;
+  border-right: 1px solid var(--border);
+  padding: 24px 0;
+  position: sticky;
+  top: 56px;
+  height: calc(100vh - 56px);
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+.sidebar-section { padding: 0 20px 24px; }
+.sidebar-label {
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-bottom: 2px;
+  font-size: 12px;
+  color: var(--text-dim);
+  border: 1px solid transparent;
+}
+.sidebar-item:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+.sidebar-item.active {
+  background: rgba(0,212,255,0.08);
+  color: var(--accent);
+  border-color: rgba(0,212,255,0.2);
+}
+.sidebar-icon { font-size: 14px; }
+.sidebar-badge {
+  margin-left: auto;
+  background: rgba(255,61,61,0.15);
+  color: var(--danger);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 9px;
+}
+.sidebar-badge.warn { background: rgba(255,170,0,0.15); color: var(--warn); }
+.sidebar-badge.ok { background: rgba(0,230,118,0.15); color: var(--success); }
+
+.content { flex: 1; padding: 32px 40px; min-width: 0; }
+
+/* ── SECTION ── */
+.section { margin-bottom: 48px; }
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+.section-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.3px;
+}
+
+/* ── KPI GRID ── */
+.kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.kpi-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.kpi-card:hover { border-color: rgba(0,212,255,0.2); }
+.kpi-card:hover::after { opacity: 1; }
+.kpi-label { font-size: 9px; color: var(--text-muted); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 10px; }
+.kpi-value { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; color: var(--text); line-height: 1; }
+.kpi-delta { font-size: 10px; margin-top: 6px; }
+.kpi-delta.neg { color: var(--danger); }
+.kpi-delta.pos { color: var(--success); }
+.kpi-delta.neutral { color: var(--text-muted); }
+.kpi-card.danger { border-color: rgba(255,61,61,0.25); background: linear-gradient(135deg, var(--surface), rgba(255,61,61,0.04)); }
+.kpi-card.danger .kpi-value { color: var(--danger); }
+
+/* ── RISK THEMES ── */
+.risk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.risk-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+.risk-card:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.risk-card.systemic {
+  border-color: rgba(255,61,61,0.35);
+  background: linear-gradient(135deg, var(--surface), rgba(255,61,61,0.06));
+}
+.risk-card.systemic::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--danger), var(--accent2));
+}
+.risk-card.moderate { border-color: rgba(255,170,0,0.25); }
+.risk-card.moderate::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: var(--warn);
+}
+.risk-card.low { border-color: rgba(0,230,118,0.2); }
+.risk-rank {
+  position: absolute;
+  top: 18px; right: 18px;
+  font-family: 'Syne', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  color: rgba(255,255,255,0.04);
+  line-height: 1;
+}
+.risk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.risk-badge.systemic { background: rgba(255,61,61,0.15); color: var(--danger); }
+.risk-badge.moderate { background: rgba(255,170,0,0.15); color: var(--warn); }
+.risk-badge.low { background: rgba(0,230,118,0.15); color: var(--success); }
+.risk-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+.risk-stats { display: flex; flex-direction: column; gap: 6px; }
+.risk-stat-row { display: flex; justify-content: space-between; align-items: center; }
+.risk-stat-key { font-size: 10px; color: var(--text-muted); }
+.risk-stat-val { font-size: 12px; color: var(--text-dim); font-weight: 500; }
+.risk-stat-val.red { color: var(--danger); }
+.risk-stat-val.green { color: var(--success); }
+.risk-bar {
+  margin-top: 14px;
+  height: 3px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.risk-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--danger), var(--accent2));
+}
+.risk-quote {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 8px;
+  font-size: 11px;
+  color: var(--text-dim);
+  font-style: italic;
+  border-left: 2px solid rgba(0,212,255,0.3);
+  font-family: 'Instrument Serif', serif;
+  line-height: 1.5;
+}
+
+/* ── CHARTS ── */
+.chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.chart-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+}
+.chart-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.chart-sub { font-size: 10px; color: var(--text-muted); margin-bottom: 20px; }
+canvas { max-height: 260px; }
+
+/* ── TABLE ── */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+thead th {
+  padding: 10px 16px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  background: var(--surface);
+}
+tbody td {
+  padding: 12px 16px;
+  font-size: 12px;
+  color: var(--text-dim);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  vertical-align: middle;
+}
+tbody tr:hover td { background: rgba(255,255,255,0.02); color: var(--text); }
+.priority-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: rgba(0,212,255,0.3);
+}
+.impact-chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.impact-chip.neg { background: rgba(255,61,61,0.15); color: var(--danger); }
+.impact-chip.pos { background: rgba(0,230,118,0.15); color: var(--success); }
+
+/* ── RAG CHAT ── */
+.rag-container {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.rag-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.rag-icon {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--accent3), var(--accent));
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+.rag-title { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; }
+.rag-sub { font-size: 10px; color: var(--text-muted); margin-top: 1px; }
+.rag-body { padding: 24px; min-height: 200px; max-height: 400px; overflow-y: auto; }
+.chat-msg { margin-bottom: 16px; }
+.chat-msg.user { text-align: right; }
+.chat-bubble {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  max-width: 80%;
+  line-height: 1.5;
+}
+.chat-bubble.user {
+  background: rgba(0,212,255,0.1);
+  border: 1px solid rgba(0,212,255,0.2);
+  color: var(--text);
+  border-radius: 12px 12px 0 12px;
+}
+.chat-bubble.ai {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  border-radius: 12px 12px 12px 0;
+  text-align: left;
+}
+.ai-label {
+  font-size: 9px;
+  color: var(--accent);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.rag-input-area {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 12px;
+}
+.rag-input {
+  flex: 1;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.rag-input:focus { border-color: rgba(0,212,255,0.3); }
+.rag-input::placeholder { color: var(--text-muted); }
+.rag-btn {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, var(--accent), rgba(0,212,255,0.7));
+  border: none;
+  border-radius: 10px;
+  color: #000;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+.rag-btn:hover { opacity: 0.85; }
+.quick-qs {
+  padding: 0 24px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.quick-q {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 11px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  background: none;
+}
+.quick-q:hover { border-color: rgba(0,212,255,0.3); color: var(--accent); background: rgba(0,212,255,0.05); }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 999px; }
+
+/* ── ANIMATE IN ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.section { animation: fadeUp 0.5s ease both; }
+.section:nth-child(1) { animation-delay: 0.05s; }
+.section:nth-child(2) { animation-delay: 0.1s; }
+.section:nth-child(3) { animation-delay: 0.15s; }
+.section:nth-child(4) { animation-delay: 0.2s; }
+.section:nth-child(5) { animation-delay: 0.25s; }
+
+/* ── DIVIDER ── */
+.divider { height: 1px; background: var(--border); margin: 32px 0; }
+
+/* ── PIPELINE BADGE ── */
+.pipeline-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 16px 0;
+}
+.pipe-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+.pipe-arrow { color: rgba(0,212,255,0.4); }
+.pipe-step.done { border-color: rgba(0,230,118,0.3); color: var(--success); }
+
+/* ── EMPTY STATE ── */
+.empty-state {
+  text-align: center;
+  padding: 60px;
+  color: var(--text-muted);
+}
+.empty-state-icon { font-size: 48px; margin-bottom: 16px; }
+.empty-state-title { font-family: 'Syne', sans-serif; font-size: 18px; margin-bottom: 8px; color: var(--text-dim); }
+.empty-cmd {
+  display: inline-block;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 20px;
+  margin-top: 16px;
+  color: var(--accent);
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="logo">
+      <div class="logo-mark">CI</div>
+      <div>
+        <div class="logo-text">ClinsightAI</div>
+        <div class="logo-sub">Healthcare Review Intelligence</div>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-tab active" onclick="showTab('overview')">Overview</button>
+      <button class="nav-tab" onclick="showTab('themes')">Risk Themes</button>
+      <button class="nav-tab" onclick="showTab('analytics')">Analytics</button>
+      <button class="nav-tab" onclick="showTab('ask')">Ask Claude</button>
+    </nav>
+    <div class="topbar-right">
+      <div class="badge-winner">🏆 DASA Hackathon Winner</div>
+      <div class="status-pill">
+        <div class="status-dot"></div>
+        Pipeline Ready
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <div class="hero-eyebrow">NLP · HDBSCAN · FAISS · Claude RAG</div>
+      <div class="hero-title">
+        <span>Review</span><br>
+        <span class="accent">Intelligence</span><br>
+        <span>Platform</span>
+      </div>
+      <p class="hero-desc">
+        Automatically processes thousands of patient reviews. Clusters complaints into actionable themes using Sentence-BERT embeddings. Ranks risks by frequency × impact × ML importance. Lets managers ask questions in plain English.
+      </p>
+      <div class="pipeline-row">
+        <div class="pipe-step done">📥 Scrape</div>
+        <span class="pipe-arrow">→</span>
+        <div class="pipe-step done">🧹 Clean</div>
+        <span class="pipe-arrow">→</span>
+        <div class="pipe-step done">🧠 SBERT Embed</div>
+        <span class="pipe-arrow">→</span>
+        <div class="pipe-step done">🔵 HDBSCAN Cluster</div>
+        <span class="pipe-arrow">→</span>
+        <div class="pipe-step done">⚡ FAISS Index</div>
+        <span class="pipe-arrow">→</span>
+        <div class="pipe-step done">🌲 Risk Score</div>
+        <span class="pipe-arrow">→</span>
+        <div class="pipe-step done">🤖 Claude RAG</div>
+      </div>
+    </div>
+    <div class="hero-stat-block">
+      <div class="hero-stat"><span class="hero-stat-key">Reviews Analyzed</span><span class="hero-stat-val" id="stat-total">—</span></div>
+      <div class="hero-stat"><span class="hero-stat-key">Overall Rating</span><span class="hero-stat-val" id="stat-rating">—</span></div>
+      <div class="hero-stat"><span class="hero-stat-key">Themes Found</span><span class="hero-stat-val" id="stat-themes">—</span></div>
+      <div class="hero-stat"><span class="hero-stat-key">Systemic Risks</span><span class="hero-stat-val" id="stat-risks" style="color:var(--danger)">—</span></div>
+      <div class="hero-stat"><span class="hero-stat-key">RF Accuracy</span><span class="hero-stat-val" id="stat-acc">—</span></div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Navigation</div>
+        <div class="sidebar-item active" onclick="showTab('overview')">
+          <span class="sidebar-icon">⬛</span> Overview
+        </div>
+        <div class="sidebar-item" onclick="showTab('themes')">
+          <span class="sidebar-icon">🔥</span> Risk Themes
+          <span class="sidebar-badge" id="sb-risks">—</span>
+        </div>
+        <div class="sidebar-item" onclick="showTab('analytics')">
+          <span class="sidebar-icon">📊</span> Analytics
+        </div>
+        <div class="sidebar-item" onclick="showTab('ask')">
+          <span class="sidebar-icon">🤖</span> Ask Claude
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Top Issues</div>
+        <div id="sidebar-issues">
+          <div style="color:var(--text-muted); font-size:11px;">Loading...</div>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Data Sources</div>
+        <div class="sidebar-item"><span class="sidebar-icon">🏥</span> Healthgrades<span class="sidebar-badge ok">Live</span></div>
+        <div class="sidebar-item"><span class="sidebar-icon">📋</span> Kaggle Hospital<span class="sidebar-badge ok">Merged</span></div>
+        <div class="sidebar-item"><span class="sidebar-icon">👨‍⚕️</span> Kaggle Doctor<span class="sidebar-badge ok">Merged</span></div>
+      </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="content">
+
+      <!-- ═══ OVERVIEW TAB ═══ -->
+      <div id="tab-overview">
+
+        <!-- KPIs -->
+        <div class="section">
+          <div class="section-head">
+            <div class="section-title">Key Performance Indicators</div>
+            <div class="section-sub">Computed from full review corpus</div>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Total Reviews</div>
+              <div class="kpi-value" id="kpi-total">—</div>
+              <div class="kpi-delta neutral">Across all sources</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Avg Rating</div>
+              <div class="kpi-value" id="kpi-rating">—</div>
+              <div class="kpi-delta neutral">Out of 5.0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Themes Discovered</div>
+              <div class="kpi-value" id="kpi-themes">—</div>
+              <div class="kpi-delta neutral">Via HDBSCAN</div>
+            </div>
+            <div class="kpi-card danger">
+              <div class="kpi-label">Systemic Risks</div>
+              <div class="kpi-value" id="kpi-sys">—</div>
+              <div class="kpi-delta neg">Needs action</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">RF Accuracy</div>
+              <div class="kpi-value" id="kpi-acc">—</div>
+              <div class="kpi-delta pos">vs TF-IDF baseline</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOP 3 RISK THEMES -->
+        <div class="section">
+          <div class="section-head">
+            <div class="section-title">Top 3 Risk Themes</div>
+            <div class="section-sub">Risk = frequency × |impact| × ML importance</div>
+          </div>
+          <div class="risk-grid" id="top3-risks">
+            <div style="color:var(--text-muted); grid-column:span 3; text-align:center; padding:40px;">
+              Loading risk themes...
+            </div>
+          </div>
+        </div>
+
+        <!-- CHARTS -->
+        <div class="section">
+          <div class="section-head">
+            <div class="section-title">Distribution Analysis</div>
+          </div>
+          <div class="chart-grid">
+            <div class="chart-card">
+              <div class="chart-title">Rating Distribution</div>
+              <div class="chart-sub">Count of reviews per star rating</div>
+              <canvas id="chartRating"></canvas>
+            </div>
+            <div class="chart-card">
+              <div class="chart-title">Theme Risk Scores</div>
+              <div class="chart-sub">Higher = more urgent to fix</div>
+              <canvas id="chartRisk"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ THEMES TAB ═══ -->
+      <div id="tab-themes" style="display:none">
+        <div class="section">
+          <div class="section-head">
+            <div class="section-title">All Risk Themes</div>
+            <div class="section-sub">Sorted by risk score descending</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Theme</th>
+                  <th>Frequency</th>
+                  <th>Avg Rating</th>
+                  <th>Impact</th>
+                  <th>Risk Score</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="themes-table-body">
+                <tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:40px">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ ANALYTICS TAB ═══ -->
+      <div id="tab-analytics" style="display:none">
+        <div class="section">
+          <div class="section-head">
+            <div class="section-title">Impact Analysis</div>
+            <div class="section-sub">How each theme affects the overall rating</div>
+          </div>
+          <div class="chart-card" style="margin-bottom:20px">
+            <div class="chart-title">Rating Impact by Theme</div>
+            <div class="chart-sub">Negative = hurts ratings, Positive = drives satisfaction</div>
+            <canvas id="chartImpact" style="max-height:380px"></canvas>
+          </div>
+          <div class="chart-grid">
+            <div class="chart-card">
+              <div class="chart-title">Improvement Roadmap</div>
+              <div class="chart-sub">Effort vs expected rating lift</div>
+              <canvas id="chartRoadmap"></canvas>
+            </div>
+            <div class="chart-card">
+              <div class="chart-title">ML Feature Importance</div>
+              <div class="chart-sub">Random Forest theme importance scores</div>
+              <canvas id="chartML"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ ASK CLAUDE TAB ═══ -->
+      <div id="tab-ask" style="display:none">
+        <div class="section">
+          <div class="section-head">
+            <div class="section-title">Ask Claude</div>
+            <div class="section-sub">RAG-powered Q&A — Claude retrieves relevant reviews and answers with evidence</div>
+          </div>
+          <div class="rag-container">
+            <div class="rag-header">
+              <div class="rag-icon">🤖</div>
+              <div>
+                <div class="rag-title">Claude RAG Engine</div>
+                <div class="rag-sub">FAISS vector retrieval + Claude claude-haiku-4-5-20251001 · Ask anything about the reviews</div>
+              </div>
+            </div>
+            <div class="quick-qs">
+              <button class="quick-q" onclick="askQuestion('Why are patients giving low ratings for wait times?')">Wait time complaints</button>
+              <button class="quick-q" onclick="askQuestion('What billing issues do patients mention?')">Billing issues</button>
+              <button class="quick-q" onclick="askQuestion('What do patients love most?')">Top positives</button>
+              <button class="quick-q" onclick="askQuestion('What single change would improve ratings the most?')">Biggest improvement</button>
+              <button class="quick-q" onclick="askQuestion('How do patients describe staff friendliness?')">Staff feedback</button>
+            </div>
+            <div class="rag-body" id="chat-body">
+              <div class="empty-state" style="padding:30px">
+                <div class="empty-state-icon">💬</div>
+                <div class="empty-state-title">Ask anything about the patient reviews</div>
+                <div style="font-size:11px;color:var(--text-muted)">Claude will retrieve relevant reviews and answer with evidence</div>
+                <div style="font-size:10px;color:var(--text-muted);margin-top:8px">Requires ANTHROPIC_API_KEY in .env</div>
+              </div>
+            </div>
+            <div class="rag-input-area">
+              <input class="rag-input" id="rag-input" placeholder="e.g. What are the main complaints about scheduling?" onkeydown="if(event.key==='Enter')sendQuestion()">
+              <button class="rag-btn" onclick="sendQuestion()">Ask Claude →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+// ── DATA (injected by Streamlit/Flask or loaded from JSON) ──
+let REPORT = null;
+
+// Try to load report from the outputs folder via fetch
+async function loadReport() {
+  try {
+    const r = await fetch('/api/report');
+    if (r.ok) {
+      REPORT = await r.json();
+      renderAll();
+      // Check API status
+      const s = await fetch('/api/status');
+      if (s.ok) {
+        const st = await s.json();
+        if (!st.api_key_set) {
+          showApiWarning();
+        }
+      }
+      return;
+    }
+  } catch(e) {
+    console.log('API not running, using demo data:', e);
+  }
+  // Fallback to demo data when Flask API not running
+  REPORT = getMockData();
+  renderAll();
+  showDemoWarning();
+}
+
+function showDemoWarning() {
+  const bar = document.createElement('div');
+  bar.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:rgba(255,170,0,0.1);border-top:1px solid rgba(255,170,0,0.3);padding:10px 40px;font-size:11px;color:#ffaa00;z-index:999;display:flex;justify-content:space-between;align-items:center;';
+  bar.innerHTML = '<span>⚠ Demo mode — Flask API not running. Run: <code style="background:rgba(0,0,0,0.3);padding:2px 8px;border-radius:4px;">python dashboard/api.py</code> for live data + real RAG</span><span onclick="this.parentElement.remove()" style="cursor:pointer;opacity:0.5">✕</span>';
+  document.body.appendChild(bar);
+}
+
+function showApiWarning() {
+  const bar = document.createElement('div');
+  bar.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:rgba(0,212,255,0.05);border-top:1px solid rgba(0,212,255,0.2);padding:10px 40px;font-size:11px;color:#00d4ff;z-index:999;display:flex;justify-content:space-between;align-items:center;';
+  bar.innerHTML = '<span>ℹ Add ANTHROPIC_API_KEY to .env to enable live Claude RAG responses</span><span onclick="this.parentElement.remove()" style="cursor:pointer;opacity:0.5">✕</span>';
+  document.body.appendChild(bar);
+}
+
+function getMockData() {
+  return {
+    clinic_summary: {
+      total_reviews_analyzed: 1720,
+      overall_rating_mean: 3.8,
+      themes_discovered: 8,
+      primary_risk_themes: ["Wait Time Issues", "Staff Communication", "Billing Problems"],
+      model_performance: { accuracy: 0.847 }
+    },
+    theme_analysis: [
+      { cluster_id: 0, theme: "Long Wait Times", frequency_percentage: 28.4, average_rating: 1.9, rating_impact: -1.2, risk_score: 0.312, ml_importance: 0.18, confidence_score: 0.91, evidence_samples: ["Waited 2 hours past my appointment time", "The wait is always over an hour even with appointment", "Consistently running 45-60 minutes behind"], why_identified: "High frequency of temporal complaints co-occurring with low ratings" },
+      { cluster_id: 1, theme: "Staff Rudeness & Communication", frequency_percentage: 21.7, average_rating: 2.1, rating_impact: -0.95, risk_score: 0.241, ml_importance: 0.15, confidence_score: 0.88, evidence_samples: ["Front desk staff was incredibly rude", "No one explained what was happening", "Staff dismissed my concerns entirely"], why_identified: "Interpersonal complaint cluster with strong negative sentiment" },
+      { cluster_id: 2, theme: "Billing & Insurance Issues", frequency_percentage: 18.2, average_rating: 2.4, rating_impact: -0.72, risk_score: 0.189, ml_importance: 0.12, confidence_score: 0.85, evidence_samples: ["Billed for services I didn't receive", "Insurance not processed correctly", "Surprise charges after the visit"], why_identified: "Financial complaint cluster with high distrust indicators" },
+      { cluster_id: 3, theme: "Appointment Scheduling", frequency_percentage: 14.6, average_rating: 2.8, rating_impact: -0.45, risk_score: 0.094, ml_importance: 0.09, confidence_score: 0.82, evidence_samples: ["Impossible to get an appointment", "3 week wait for urgent issue", "Online booking never works"], why_identified: "Access and scheduling friction identified" },
+      { cluster_id: 4, theme: "Doctor Communication", frequency_percentage: 31.2, average_rating: 4.6, rating_impact: +0.82, risk_score: 0.041, ml_importance: 0.21, confidence_score: 0.93, evidence_samples: ["Dr. really listened to my concerns", "Explained everything clearly", "Took time to answer all questions"], why_identified: "Strong positive cluster around physician quality" },
+      { cluster_id: 5, theme: "Office Environment & Cleanliness", frequency_percentage: 9.8, average_rating: 3.9, rating_impact: +0.12, risk_score: 0.028, ml_importance: 0.07, confidence_score: 0.79, evidence_samples: ["Clean and well-organized office", "Modern equipment", "Comfortable waiting area"], why_identified: "Physical environment satisfaction signals" },
+      { cluster_id: 6, theme: "Excellent Care Quality", frequency_percentage: 24.3, average_rating: 4.9, rating_impact: +1.1, risk_score: 0.019, ml_importance: 0.14, confidence_score: 0.94, evidence_samples: ["Best doctor I've ever had", "Truly saved my life", "Would recommend to everyone"], why_identified: "High satisfaction cluster driving 5-star reviews" },
+      { cluster_id: 7, theme: "Follow-up & Continuity", frequency_percentage: 7.4, average_rating: 2.6, rating_impact: -0.38, risk_score: 0.061, ml_importance: 0.06, confidence_score: 0.76, evidence_samples: ["Never received test results", "No follow-up call after procedure", "Had to call 5 times to get my results"], why_identified: "Post-visit care continuity complaints" },
+    ],
+    improvement_roadmap: [
+      { theme: "Long Wait Times", priority: 1, effort_bucket: "High-effort improvement", expected_rating_lift: 0.45, recommendation: "Implement queue management system and buffer scheduling" },
+      { theme: "Staff Rudeness & Communication", priority: 2, effort_bucket: "Quick win", expected_rating_lift: 0.38, recommendation: "Mandatory customer service training for front desk" },
+      { theme: "Billing & Insurance Issues", priority: 3, effort_bucket: "High-effort improvement", expected_rating_lift: 0.29, recommendation: "Pre-visit insurance verification and transparent billing" },
+      { theme: "Appointment Scheduling", priority: 4, effort_bucket: "Quick win", expected_rating_lift: 0.18, recommendation: "Upgrade booking system, add online scheduling" },
+      { theme: "Follow-up & Continuity", priority: 5, effort_bucket: "Quick win", expected_rating_lift: 0.12, recommendation: "Automated results notification system" },
+    ],
+    rating_distribution: { "1": 462, "2": 188, "3": 320, "4": 1009, "5": 947 }
+  };
+}
+
+function renderAll() {
+  const s = REPORT.clinic_summary;
+  const themes = REPORT.theme_analysis || [];
+  const acc = s.model_performance?.accuracy;
+
+  // Hero stats
+  document.getElementById('stat-total').textContent = (s.total_reviews_analyzed||0).toLocaleString();
+  document.getElementById('stat-rating').textContent = (s.overall_rating_mean||0).toFixed(1) + ' ⭐';
+  document.getElementById('stat-themes').textContent = s.themes_discovered||0;
+  const sysCount = themes.filter(t => t.frequency_percentage > 10 && Math.abs(t.rating_impact) > 0.4).length;
+  document.getElementById('stat-risks').textContent = sysCount;
+  document.getElementById('stat-acc').textContent = acc ? (acc*100).toFixed(1)+'%' : 'N/A';
+  document.getElementById('sb-risks').textContent = sysCount;
+
+  // KPIs
+  document.getElementById('kpi-total').textContent = (s.total_reviews_analyzed||0).toLocaleString();
+  document.getElementById('kpi-rating').textContent = (s.overall_rating_mean||0).toFixed(1);
+  document.getElementById('kpi-themes').textContent = s.themes_discovered||0;
+  document.getElementById('kpi-sys').textContent = sysCount;
+  document.getElementById('kpi-acc').textContent = acc ? (acc*100).toFixed(1)+'%' : 'N/A';
+
+  // Sidebar issues
+  const negThemes = themes.filter(t => t.rating_impact < 0).sort((a,b) => b.risk_score - a.risk_score).slice(0,4);
+  document.getElementById('sidebar-issues').innerHTML = negThemes.map(t => `
+    <div class="sidebar-item">
+      <span style="font-size:10px;color:var(--danger)">▲</span>
+      <span style="font-size:11px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.theme}</span>
+    </div>
+  `).join('');
+
+  // Top 3 risk cards
+  const top3 = [...themes].sort((a,b)=>b.risk_score-a.risk_score).slice(0,3);
+  document.getElementById('top3-risks').innerHTML = top3.map((t, i) => {
+    const isSys = t.frequency_percentage > 10 && Math.abs(t.rating_impact) > 0.4;
+    const cls = isSys ? 'systemic' : (t.risk_score > 0.08 ? 'moderate' : 'low');
+    const badgeCls = isSys ? 'systemic' : (t.risk_score > 0.08 ? 'moderate' : 'low');
+    const badgeText = isSys ? '⚠ SYSTEMIC' : (t.risk_score > 0.08 ? '● MODERATE' : '✓ MONITORED');
+    const impact = t.rating_impact;
+    const impactSign = impact >= 0 ? '+' : '';
+    const impactCls = impact < 0 ? 'red' : 'green';
+    const sample = (t.evidence_samples||[])[0] || '';
+    const barW = Math.min(100, t.risk_score * 300);
+    return `
+      <div class="risk-card ${cls}">
+        <div class="risk-rank">${i+1}</div>
+        <div class="risk-badge ${badgeCls}">${badgeText}</div>
+        <div class="risk-name">${t.theme}</div>
+        <div class="risk-stats">
+          <div class="risk-stat-row">
+            <span class="risk-stat-key">Risk Score</span>
+            <span class="risk-stat-val">${t.risk_score.toFixed(4)}</span>
+          </div>
+          <div class="risk-stat-row">
+            <span class="risk-stat-key">Frequency</span>
+            <span class="risk-stat-val">${t.frequency_percentage.toFixed(1)}% of reviews</span>
+          </div>
+          <div class="risk-stat-row">
+            <span class="risk-stat-key">Rating Impact</span>
+            <span class="risk-stat-val ${impactCls}">${impactSign}${impact.toFixed(2)} ⭐</span>
+          </div>
+          <div class="risk-stat-row">
+            <span class="risk-stat-key">ML Importance</span>
+            <span class="risk-stat-val">${(t.ml_importance||0).toFixed(4)}</span>
+          </div>
+        </div>
+        <div class="risk-bar"><div class="risk-bar-fill" style="width:${barW}%"></div></div>
+        ${sample ? `<div class="risk-quote">"${sample}"</div>` : ''}
+      </div>
+    `;
+  }).join('');
+
+  // Themes table
+  const sorted = [...themes].sort((a,b)=>b.risk_score-a.risk_score);
+  document.getElementById('themes-table-body').innerHTML = sorted.map((t,i) => {
+    const isSys = t.frequency_percentage > 10 && Math.abs(t.rating_impact) > 0.4;
+    const impact = t.rating_impact;
+    const impCls = impact < 0 ? 'neg' : 'pos';
+    const impSign = impact >= 0 ? '+' : '';
+    return `
+      <tr>
+        <td><div class="priority-num">${String(i+1).padStart(2,'0')}</div></td>
+        <td style="color:var(--text);font-weight:500">${t.theme}</td>
+        <td>${t.frequency_percentage.toFixed(1)}%</td>
+        <td>${(t.average_rating||0).toFixed(2)}/5</td>
+        <td><span class="impact-chip ${impCls}">${impSign}${impact.toFixed(3)} ⭐</span></td>
+        <td style="font-family:'Syne',sans-serif;font-weight:700;color:var(--accent)">${t.risk_score.toFixed(4)}</td>
+        <td>${isSys ? '<span style="color:var(--danger);font-size:10px">⚠ SYSTEMIC</span>' : '<span style="color:var(--text-muted);font-size:10px">● Monitored</span>'}</td>
+      </tr>
+    `;
+  }).join('');
+
+  renderCharts(themes);
+}
+
+function renderCharts(themes) {
+  const chartOpts = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#4a5568', font: { family: 'JetBrains Mono', size: 11 } } },
+      y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#4a5568', font: { family: 'JetBrains Mono', size: 11 } } }
+    }
+  };
+
+  // Rating distribution
+  const rd = REPORT.rating_distribution || {};
+  new Chart(document.getElementById('chartRating'), {
+    type: 'bar',
+    data: {
+      labels: ['1 ⭐', '2 ⭐', '3 ⭐', '4 ⭐', '5 ⭐'],
+      datasets: [{
+        data: [rd['1']||0, rd['2']||0, rd['3']||0, rd['4']||0, rd['5']||0],
+        backgroundColor: ['#ff3d3d','#ff8c00','#ffcc00','#22c55e','#00d4ff'],
+        borderRadius: 6, borderSkipped: false,
+      }]
+    },
+    options: { ...chartOpts, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.raw.toLocaleString()} reviews` } } } }
+  });
+
+  // Risk scores
+  const top8 = [...themes].sort((a,b)=>b.risk_score-a.risk_score).slice(0,8);
+  new Chart(document.getElementById('chartRisk'), {
+    type: 'bar',
+    data: {
+      labels: top8.map(t => t.theme.length > 20 ? t.theme.slice(0,20)+'…' : t.theme),
+      datasets: [{
+        data: top8.map(t => t.risk_score),
+        backgroundColor: top8.map(t => t.rating_impact < -0.5 ? '#ff3d3d' : t.rating_impact < 0 ? '#ffaa00' : '#00d4ff'),
+        borderRadius: 4, borderSkipped: false,
+      }]
+    },
+    options: {
+      ...chartOpts,
+      indexAxis: 'y',
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#4a5568', font: { family: 'JetBrains Mono', size: 10 } } },
+        y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8892a4', font: { family: 'JetBrains Mono', size: 10 } } }
+      }
+    }
+  });
+
+  // Impact chart (analytics tab)
+  const sorted = [...themes].sort((a,b)=>a.rating_impact-b.rating_impact);
+  new Chart(document.getElementById('chartImpact'), {
+    type: 'bar',
+    data: {
+      labels: sorted.map(t => t.theme),
+      datasets: [{
+        data: sorted.map(t => t.rating_impact),
+        backgroundColor: sorted.map(t => t.rating_impact < -0.3 ? 'rgba(255,61,61,0.7)' : t.rating_impact < 0 ? 'rgba(255,170,0,0.7)' : 'rgba(0,230,118,0.7)'),
+        borderRadius: 4,
+      }]
+    },
+    options: {
+      ...chartOpts,
+      indexAxis: 'y',
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.raw >= 0 ? '+' : ''}${c.raw.toFixed(3)} ⭐` } } }
+    }
+  });
+
+  // Roadmap
+  const rm = (REPORT.improvement_roadmap||[]).slice(0,6);
+  new Chart(document.getElementById('chartRoadmap'), {
+    type: 'bar',
+    data: {
+      labels: rm.map(r => r.theme.length > 18 ? r.theme.slice(0,18)+'…' : r.theme),
+      datasets: [{
+        label: 'Rating Lift',
+        data: rm.map(r => r.expected_rating_lift),
+        backgroundColor: 'rgba(0,212,255,0.6)',
+        borderRadius: 4,
+      }]
+    },
+    options: { ...chartOpts }
+  });
+
+  // ML importance
+  const topML = [...themes].sort((a,b)=>(b.ml_importance||0)-(a.ml_importance||0)).slice(0,6);
+  new Chart(document.getElementById('chartML'), {
+    type: 'doughnut',
+    data: {
+      labels: topML.map(t => t.theme.length > 16 ? t.theme.slice(0,16)+'…' : t.theme),
+      datasets: [{
+        data: topML.map(t => t.ml_importance||0),
+        backgroundColor: ['#00d4ff','#7c3aed','#ff6b35','#00e676','#ffaa00','#ff3d3d'],
+        borderWidth: 0,
+        hoverOffset: 6,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'right', labels: { color: '#8892a4', font: { family: 'JetBrains Mono', size: 10 }, boxWidth: 10 } }
+      }
+    }
+  });
+}
+
+// ── TAB SWITCHING ──
+function showTab(tab) {
+  ['overview','themes','analytics','ask'].forEach(t => {
+    document.getElementById(`tab-${t}`).style.display = t === tab ? 'block' : 'none';
+  });
+  document.querySelectorAll('.nav-tab').forEach((el,i) => {
+    el.classList.toggle('active', ['overview','themes','analytics','ask'][i] === tab);
+  });
+  document.querySelectorAll('.sidebar-item').forEach((el,i) => {
+    if (i < 4) el.classList.toggle('active', i === ['overview','themes','analytics','ask'].indexOf(tab));
+  });
+}
+
+// ── CLAUDE RAG ──
+async function askQuestion(q) {
+  document.getElementById('rag-input').value = q;
+  sendQuestion();
+}
+
+async function sendQuestion() {
+  const input = document.getElementById('rag-input');
+  const q = input.value.trim();
+  if (!q) return;
+  
+  const body = document.getElementById('chat-body');
+  
+  // Clear empty state
+  const emptyEl = body.querySelector('.empty-state');
+  if (emptyEl) emptyEl.remove();
+  
+  // Add user message
+  body.innerHTML += `<div class="chat-msg user"><div class="chat-bubble user">${q}</div></div>`;
+  body.innerHTML += `<div class="chat-msg" id="ai-loading"><div class="ai-label">Claude</div><div class="chat-bubble ai" style="color:var(--text-muted)">Retrieving relevant reviews...</div></div>`;
+  body.scrollTop = body.scrollHeight;
+  input.value = '';
+
+  // Call Flask RAG API
+  try {
+    const resp = await fetch('/api/ask', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: q })
+    });
+    
+    document.getElementById('ai-loading')?.remove();
+    
+    if (!resp.ok) {
+      const err = await resp.json();
+      body.innerHTML += `
+        <div class="chat-msg">
+          <div class="ai-label">System</div>
+          <div class="chat-bubble ai" style="color:var(--warn)">⚠ ${err.error || 'API error'}</div>
+        </div>`;
+      body.scrollTop = body.scrollHeight;
+      return;
+    }
+    
+    const data = await resp.json();
+    
+    // Show answer
+    body.innerHTML += `
+      <div class="chat-msg">
+        <div class="ai-label">Claude · RAG Response</div>
+        <div class="chat-bubble ai">${data.answer.replace(/\n/g, '<br>')}</div>
+      </div>`;
+    
+    // Show retrieved reviews
+    if (data.top_reviews && data.top_reviews.length > 0) {
+      const reviewsHtml = data.top_reviews.map(r => 
+        `<div style="padding:6px 10px;border-left:2px solid rgba(0,212,255,0.2);margin:4px 0;font-size:10px;color:var(--text-muted)">
+          ${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)} <em>${r.facility}</em><br>
+          "${r.text.slice(0,120)}${r.text.length>120?'...':''}"
+        </div>`
+      ).join('');
+      body.innerHTML += `
+        <div style="font-size:10px;color:var(--text-muted);margin-top:8px;padding:10px;background:rgba(0,0,0,0.2);border-radius:8px;">
+          <div style="color:var(--accent);margin-bottom:6px">⚡ Retrieved ${data.retrieved_count} reviews from FAISS · Top 3 most relevant:</div>
+          ${reviewsHtml}
+        </div>`;
+    }
+    
+    body.scrollTop = body.scrollHeight;
+    
+  } catch(e) {
+    // Flask API not running — show demo response
+    document.getElementById('ai-loading')?.remove();
+    const demoAns = `Based on analysis of <strong>${(REPORT.clinic_summary.total_reviews_analyzed||1720).toLocaleString()} patient reviews</strong>, the most prominent issues include wait times, staff communication, and billing problems.<br><br><em style="color:var(--warn)">⚠ Demo response — start Flask API for real RAG: <code>python dashboard/api.py</code></em>`;
+    body.innerHTML += `<div class="chat-msg"><div class="ai-label">Claude · Demo Mode</div><div class="chat-bubble ai">${demoAns}</div></div>`;
+    body.scrollTop = body.scrollHeight;
+  }
+}
+
+// ── INIT ──
+loadReport();
+</script>
+</body>
+</html>

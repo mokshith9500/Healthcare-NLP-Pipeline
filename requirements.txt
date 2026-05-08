@@ -1,0 +1,42 @@
+# ClinsightAI — Dependencies
+# Install: pip install -r requirements.txt
+
+# Core ML
+sentence-transformers==2.7.0
+scikit-learn==1.4.2
+numpy==1.26.4
+pandas==2.2.2
+
+# Clustering
+hdbscan==0.8.38.post1
+umap-learn==0.5.6
+
+# Vector search
+faiss-cpu==1.8.0
+
+# NLP
+vaderSentiment==3.3.2
+lime==0.2.0.1
+
+# LLM / RAG
+anthropic==0.34.2
+langchain==0.2.16
+langchain-community==0.2.16
+
+# Scraping
+selenium==4.21.0
+webdriver-manager==4.0.1
+beautifulsoup4==4.12.3
+requests==2.32.3
+
+# Dashboard
+streamlit==1.38.0
+plotly==5.22.0
+
+# Utilities
+python-dotenv==1.0.1
+tqdm==4.66.4
+
+flask
+flask-cors
+groq
