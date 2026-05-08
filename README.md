@@ -2,6 +2,9 @@
 ### Production-Grade Patient Review Intelligence System
 
 > End-to-end NLP pipeline that transforms unstructured patient reviews into actionable clinical insights using semantic embeddings, unsupervised clustering, vector similarity search, ML risk scoring, and RAG-powered Q&A. Built for hospital and clinic managers to systematically identify operational risks from patient feedback at scale.
+>
+> Video Link Explaining : https://drive.google.com/file/d/1TWT6QEBVqpm2NxW7s-n394_p188Q4VQS/view?usp=sharing
+> Live Website Link : https://healthcare-nlp-pipeline.onrender.com/
 
 
 
