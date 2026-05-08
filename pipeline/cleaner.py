@@ -3,10 +3,7 @@ ClinsightAI — Data Cleaner & Preprocessor
 Handles label noise, short review filtering (intelligently),
 3-star ambiguity, deduplication, and sentiment contradiction detection.
 
-Overcomes drawbacks:
-- Short review filtering uses keyword + sentiment context, not just length
-- Label noise detected via VADER sentiment vs star rating contradiction
-- 3-star reviews preserved separately with their own handling
+
 """
 
 import re

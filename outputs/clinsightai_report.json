@@ -1,44 +1,45 @@
 {
   "clinic_summary": {
-    "overall_rating_mean": 3.56,
-    "total_reviews_analyzed": 1720,
-    "themes_discovered": 9,
+    "overall_rating_mean": 3.59,
+    "total_reviews_analyzed": 1729,
+    "themes_discovered": 12,
     "primary_risk_themes": [
-      "Other: clinician, clinician services, coneurology",
-      "Other: blue, blue cross, blue shield",
-      "Other: appointment, available, ave",
-      "Doctor Competence & Diagnosis"
+      "Other: 10, 100, 100 agree",
+      "Other: 10, 100, 100 agree",
+      "Other: cardiology, cardiology orthopedic, clinician",
+      "Facility & Cleanliness",
+      "Staff Attitude & Communication"
     ],
     "primary_growth_drivers": [
-      "Other: 2024top, 2024top nation, 2025",
-      "Other: american, american board, applicable",
-      "Other: 100, 100 star0, 1withwritten"
+      "Other: 79, 79 patients, average",
+      "Other: 00, 00 00, 00 pm",
+      "Other: 10, appointment, appointment guide"
     ],
     "model_performance": {
-      "accuracy": 0.88,
-      "f1_score": 0.819,
-      "auc_roc": 0.963,
-      "cv_f1_mean": 0.752,
-      "cv_f1_std": 0.02
+      "accuracy": 0.713,
+      "f1_score": 0.574,
+      "auc_roc": 0.792,
+      "cv_f1_mean": 0.339,
+      "cv_f1_std": 0.029
     }
   },
   "theme_analysis": [
     {
       "cluster_id": 0,
-      "theme": "Other: 2024top, 2024top nation, 2025",
-      "review_count": 48,
-      "frequency_percentage": 2.79,
-      "average_rating": 3.589,
-      "rating_impact": 0.025,
+      "theme": "Other: 79, 79 patients, average",
+      "review_count": 61,
+      "frequency_percentage": 3.53,
+      "average_rating": 3.631,
+      "rating_impact": 0.042,
       "evidence_samples": [
-        "HCA HealthONE SKY Ridge10101 Ridgegate PkwyLone Tree, CO 80124Recipient of50hospitalawardsAmerica's 50 Best Hospitals Award2026Top in the nation for providing excellence in patient safety by preventing infections, medical errors, and other preventable complicationsAmerica's 100 Best Hospitals Award2026, 2025, 2024Top in the nation for providing excellence in patient safety by preventing infections, medical errors, and other preventable complicationsView all awardsHow patients felt about the care they received at this hospital.81%Patients said they were given information about recovering at home4%lowerthan the national average75%Patients said that doctors always listened to them and explained things well1%lowerthan the national averageView all patient feedback",
-        "America's 50 Best Hospitals Award2026Top in the nation for providing excellence in patient safety by preventing infections, medical errors, and other preventable complicationsAmerica's 100 Best Hospitals Award2026, 2025, 2024Top in the nation for providing excellence in patient safety by preventing infections, medical errors, and other preventable complicationsView all awards",
-        "How patients felt about the care they received at this hospital.81%Patients said they were given information about recovering at home4%lowerthan the national average75%Patients said that doctors always listened to them and explained things well1%lowerthan the national averageView all patient feedback"
+        "How patients felt about the care they received at this hospital. 81 % Patients said they were given information about recovering at home 4 % lower than the national average 75 % Patients said that doctors always listened to them and explained things well 1 % lower than the national average View all patient feedback",
+        "How patients felt about the care they received at this hospital. 81 % Patients said they were given information about recovering at home 4 % lower than the national average 75 % Patients said that doctors always listened to them and explained things well 1 % lower than the national average",
+        "How patients felt about the care they received at this hospital. 89 % Patients said they were given information about recovering at home 4 % higher than the national average 79 % Patients said that doctors always listened to them and explained things well 3 % higher than the national average View all patient feedback"
       ],
-      "why_identified": "This theme was identified because 48 reviews (2.8% of all reviews) clustered together semantically. Reviews in this group average 3.6 stars vs the overall average of 3.6 stars (above average by 0.02 stars).",
-      "ml_importance": 0.0014632543438245714,
-      "risk_score": 0.0001,
-      "confidence_score": 0.428,
+      "why_identified": "This theme was identified because 61 reviews (3.5% of all reviews) clustered together semantically. Reviews in this group average 3.6 stars vs the overall average of 3.6 stars (above average by 0.04 stars).",
+      "ml_importance": 0.00815805545437161,
+      "risk_score": 0.0012,
+      "confidence_score": 0.436,
       "suggested_kpis": [
         "Patient satisfaction score (1-10)",
         "Complaint volume (monthly)",
@@ -47,20 +48,20 @@
     },
     {
       "cluster_id": 1,
-      "theme": "Other: american, american board, applicable",
-      "review_count": 39,
-      "frequency_percentage": 2.27,
-      "average_rating": 3.667,
-      "rating_impact": 0.103,
+      "theme": "Other: 10, 100, 100 agree",
+      "review_count": 76,
+      "frequency_percentage": 4.4,
+      "average_rating": 3.585,
+      "rating_impact": -0.005,
       "evidence_samples": [
-        "The Healthgrades Choice designation helps you understand the most important factors to consider when choosing a healthcare professional. This designation is earned based on four set standards.Above average experienceGood hospital qualityGood patient ratingsNo healthcare sanctions",
-        "The Healthgrades Choice designation helps you understand the most important factors to consider when choosing a healthcare professional. This designation is earned based on four set standards.",
-        "Specialties*Rheumatology*Healthgrades does not verify qualifications for medical specialties. Please verify your provider's specialty and qualifications directly with your provider and applicable medical board."
+        "Provider Feedback 74% positive Trusted the provider's decisions 71.7948717948718% 28.205128205128204% 28 agree 11 disagree Listened & answered questions 71.7948717948718% 28.205128205128204% 28 agree 11 disagree Explained conditions well 75.67567567567568% 24.324324324324326% 28 agree 9 disagree Appointment wasn't rushed 75% 25% 27 agree 9 disagree I felt respected 100% 0% 1 agree 0 disagree",
+        "Provider Feedback 91% positive Appointment wasn't rushed 84.21052631578947% 15.789473684210526% 16 agree 3 disagree Trusted the provider's decisions 94.44444444444444% 5.555555555555555% 17 agree 1 disagree Listened & answered questions 88.88888888888889% 11.11111111111111% 16 agree 2 disagree Explained conditions well 94.11764705882352% 5.88235294117647% 16 agree 1 disagree I felt respected 100% 0% 2 agree 0 disagree",
+        "Appointment wasn't rushed 84.21052631578947% 15.789473684210526% 16 agree 3 disagree Trusted the provider's decisions 94.44444444444444% 5.555555555555555% 17 agree 1 disagree Listened & answered questions 88.88888888888889% 11.11111111111111% 16 agree 2 disagree Explained conditions well 94.11764705882352% 5.88235294117647% 16 agree 1 disagree I felt respected 100% 0% 2 agree 0 disagree"
       ],
-      "why_identified": "This theme was identified because 39 reviews (2.3% of all reviews) clustered together semantically. Reviews in this group average 3.7 stars vs the overall average of 3.6 stars (above average by 0.10 stars).",
-      "ml_importance": 0.0017044781047886883,
-      "risk_score": 0.0004,
-      "confidence_score": 0.416,
+      "why_identified": "This theme was identified because 76 reviews (4.4% of all reviews) clustered together semantically. Reviews in this group average 3.6 stars vs the overall average of 3.6 stars (below average by 0.00 stars).",
+      "ml_importance": 0.014179930346083159,
+      "risk_score": 0.0003,
+      "confidence_score": 0.449,
       "suggested_kpis": [
         "Patient satisfaction score (1-10)",
         "Complaint volume (monthly)",
@@ -69,20 +70,20 @@
     },
     {
       "cluster_id": 2,
-      "theme": "Other: clinician, clinician services, coneurology",
-      "review_count": 60,
-      "frequency_percentage": 3.49,
-      "average_rating": 3.095,
-      "rating_impact": -0.469,
+      "theme": "Other: 10, 100, 100 agree",
+      "review_count": 50,
+      "frequency_percentage": 2.89,
+      "average_rating": 3.557,
+      "rating_impact": -0.032,
       "evidence_samples": [
-        "Explore More ProvidersView all specialtiesSpecialistsNearby Related SpecialistsNearby RheumatologistFamily MedicineInternal MedicineObstetrics & GynecologyCardiologyOrthopedic SurgeryGeneral SurgeryNeurologyGastroenterologyUrologyOncologyNeurosurgeryEndocrinology, Diabetes & MetabolismAcupunctureAddiction MedicineCardiologyEndocrinology, Diabetes & MetabolismFamily MedicineRheumatology, Denver CORheumatology, Aurora CORheumatology, Colorado Springs CORheumatology, Longmont CORheumatology, Englewood CORheumatology, Boulder CORheumatology, Greeley CORheumatology, Lafayette CORheumatology, Fort Collins CORheumatology, Wheat Ridge CO",
-        "Family MedicineInternal MedicineObstetrics & GynecologyCardiologyOrthopedic SurgeryGeneral SurgeryNeurologyGastroenterologyUrologyOncologyNeurosurgeryEndocrinology, Diabetes & MetabolismAcupunctureAddiction MedicineCardiologyEndocrinology, Diabetes & MetabolismFamily MedicineRheumatology, Denver CORheumatology, Aurora CORheumatology, Colorado Springs CORheumatology, Longmont CORheumatology, Englewood CORheumatology, Boulder CORheumatology, Greeley CORheumatology, Lafayette CORheumatology, Fort Collins CORheumatology, Wheat Ridge CO",
-        "Rheumatology, Denver CORheumatology, Aurora CORheumatology, Colorado Springs CORheumatology, Longmont CORheumatology, Englewood CORheumatology, Boulder CORheumatology, Greeley CORheumatology, Lafayette CORheumatology, Fort Collins CORheumatology, Wheat Ridge CO"
+        "Office + Staff Feedback 85% positive Staff friendliness 76.31578947368422% 23.684210526315788% 29 agree 9 disagree Office environment 84.375% 15.625% 27 agree 5 disagree Appointment scheduling 87.09677419354838% 12.903225806451612% 27 agree 4 disagree Wait times 96% 4% 24 agree 1 disagree",
+        "Staff friendliness 76.31578947368422% 23.684210526315788% 29 agree 9 disagree Office environment 84.375% 15.625% 27 agree 5 disagree Appointment scheduling 87.09677419354838% 12.903225806451612% 27 agree 4 disagree Wait times 96% 4% 24 agree 1 disagree",
+        "Office + Staff Feedback 82% positive Staff friendliness 77.77777777777779% 22.22222222222222% 14 agree 4 disagree Appointment scheduling 80% 20% 12 agree 3 disagree Office environment 85.71428571428571% 14.285714285714285% 12 agree 2 disagree Wait times 84.61538461538461% 15.384615384615385% 11 agree 2 disagree"
       ],
-      "why_identified": "This theme was identified because 60 reviews (3.5% of all reviews) clustered together semantically. Reviews in this group average 3.1 stars vs the overall average of 3.6 stars (below average by 0.47 stars).",
-      "ml_importance": 0.00639800374946037,
-      "risk_score": 0.0105,
-      "confidence_score": 0.4,
+      "why_identified": "This theme was identified because 50 reviews (2.9% of all reviews) clustered together semantically. Reviews in this group average 3.6 stars vs the overall average of 3.6 stars (below average by 0.03 stars).",
+      "ml_importance": 0.0065373899261460585,
+      "risk_score": 0.0006,
+      "confidence_score": 0.43,
       "suggested_kpis": [
         "Patient satisfaction score (1-10)",
         "Complaint volume (monthly)",
@@ -91,20 +92,20 @@
     },
     {
       "cluster_id": 3,
-      "theme": "Other: 100, 100 star0, 1withwritten",
-      "review_count": 42,
-      "frequency_percentage": 2.44,
-      "average_rating": 3.905,
-      "rating_impact": 0.341,
+      "theme": "Other: 00, 00 00, 00 pm",
+      "review_count": 50,
+      "frequency_percentage": 2.89,
+      "average_rating": 3.829,
+      "rating_impact": 0.24,
       "evidence_samples": [
-        "Likelihood to recommend Dr. Oparaeche3.740ratings,19withawritten review5 star68%68%4 star0%0%3 star0%0%2 star3%3%1 star30%30%Leave a reviewHow likely are you to recommendDr. Oparaeche?Definitely NotNoMaybeYesDefinitelySelect Rating",
-        "Overall Patient Satisfaction40responsesLikelihood of recommending Dr. Oparaeche to family and friends is 3.725 out of 5",
-        "Likelihood to recommend Dr. Yarnell4.223ratings,22withawritten review5 star78%78%4 star0%0%3 star0%0%2 star4%4%1 star17%17%Leave a reviewHow likely are you to recommendDr. Yarnell?Definitely NotNoMaybeYesDefinitelySelect Rating"
+        "Common Questions and Answers Questions Responses Please call the office to learn more. (720) 918-3794",
+        "Common Questions and Answers Questions Responses Please call the office to learn more. (720) 279-0793",
+        "Common Questions and Answers Questions Responses Please call the office to learn more. (720) 719-0684"
       ],
-      "why_identified": "This theme was identified because 42 reviews (2.4% of all reviews) clustered together semantically. Reviews in this group average 3.9 stars vs the overall average of 3.6 stars (above average by 0.34 stars).",
-      "ml_importance": 0.004060259449698929,
-      "risk_score": 0.0034,
-      "confidence_score": 0.399,
+      "why_identified": "This theme was identified because 50 reviews (2.9% of all reviews) clustered together semantically. Reviews in this group average 3.8 stars vs the overall average of 3.6 stars (above average by 0.24 stars).",
+      "ml_importance": 0.006225805448783016,
+      "risk_score": 0.0043,
+      "confidence_score": 0.413,
       "suggested_kpis": [
         "Patient satisfaction score (1-10)",
         "Complaint volume (monthly)",
@@ -113,20 +114,20 @@
     },
     {
       "cluster_id": 4,
-      "theme": "Other: accepting, accepting new, affiliated",
-      "review_count": 255,
-      "frequency_percentage": 14.83,
-      "average_rating": 3.877,
-      "rating_impact": 0.314,
+      "theme": "Other: 10, appointment, appointment guide",
+      "review_count": 51,
+      "frequency_percentage": 2.95,
+      "average_rating": 3.661,
+      "rating_impact": 0.071,
       "evidence_samples": [
-        "RheumatologistsCOEnglewood, CODr. Ndudi Oparaeche, MDHealthgrades ChoiceDr. Ndudi Oparaeche, MDRheumatology|30+ years of experience30+ years of experienceCall Now3.7 Star RatingBased on 40 reviews3.7Star Rating(40 reviews)ReviewSaveDr. Ndudi Oparaeche, MD is a rheumatologist in Englewood, CO and has over 30 years of experience in the medical field. Dr. Oparaeche has extensive experience in Osteoporosis & Screening. He graduated from University of Jos in 1992. He is affiliated with HCA HealthONE SKY Ridge. He is accepting new patients and telehealth appointments.3.7 Star RatingBased on 40 reviews3.7Star Rating(40 reviews)ReviewSave",
-        "Healthgrades ChoiceDr. Ndudi Oparaeche, MDRheumatology|30+ years of experience30+ years of experienceCall Now3.7 Star RatingBased on 40 reviews3.7Star Rating(40 reviews)ReviewSave",
-        "Dr. Ndudi Oparaeche, MDRheumatology|30+ years of experience30+ years of experienceCall Now3.7 Star RatingBased on 40 reviews3.7Star Rating(40 reviews)ReviewSave"
+        "Before Your Visit An appointment guide can help you get the most out of your visit. View This Guide Migraine: Top Questions View This Guide Multiple Sclerosis: Top Questions View This Guide Pseudobulbar Affect: Top Questions",
+        "Before Your Visit An appointment guide can help you get the most out of your visit.",
+        "Recommended Reading From Healthgrades 4 Surprising Symptoms of MS 7+ Symptoms Never to Ignore if You Have Depression 5 Conditions Associated with Uncontrollable Laughing or Crying"
       ],
-      "why_identified": "This theme was identified because 255 reviews (14.8% of all reviews) clustered together semantically. Reviews in this group average 3.9 stars vs the overall average of 3.6 stars (above average by 0.31 stars).",
-      "ml_importance": 0.014946674274636805,
-      "risk_score": 0.0696,
-      "confidence_score": 0.535,
+      "why_identified": "This theme was identified because 51 reviews (2.9% of all reviews) clustered together semantically. Reviews in this group average 3.7 stars vs the overall average of 3.6 stars (above average by 0.07 stars).",
+      "ml_importance": 0.010794079772741988,
+      "risk_score": 0.0023,
+      "confidence_score": 0.428,
       "suggested_kpis": [
         "Patient satisfaction score (1-10)",
         "Complaint volume (monthly)",
@@ -135,20 +136,20 @@
     },
     {
       "cluster_id": 5,
-      "theme": "Other: blue, blue cross, blue shield",
-      "review_count": 99,
-      "frequency_percentage": 5.76,
-      "average_rating": 3.448,
-      "rating_impact": -0.116,
+      "theme": "Other: cardiology, cardiology orthopedic, clinician",
+      "review_count": 38,
+      "frequency_percentage": 2.2,
+      "average_rating": 3.447,
+      "rating_impact": -0.142,
       "evidence_samples": [
-        "Book with a nearby availablePediatricianPowered byDr. Marissa Catalan, MDPediatrics4.123 ratingsMcLaren Macomb-Clinton Township Pediatrics - 22500 Metropolitan Pkwy, Clinton Twp, MIMap Marker+Leaflet|OpenStreetMapcontributorsSoonest available-Monday, May 11View profile and bookDr. Urmila Revanth, MDPediatricsMcLaren Lapeer Region Medical Office Building - 1200 Barry Dr, Lapeer, MIMap Marker+Leaflet|OpenStreetMapcontributorsSoonest available-Friday, June 19View profile and bookDr. Matthew Hornik, DOPediatrics5.01 ratingZarminali Pediatrics - 6667 Orchard Lake Rd., West Bloomfield, MIMap Marker+Leaflet|OpenStreetMapcontributorsSoonest available-Monday, May 11View profile and book",
-        "Dr. Marissa Catalan, MDPediatrics4.123 ratingsMcLaren Macomb-Clinton Township Pediatrics - 22500 Metropolitan Pkwy, Clinton Twp, MIMap Marker+Leaflet|OpenStreetMapcontributorsSoonest available-Monday, May 11View profile and book",
-        "Dr. Marissa Catalan, MDPediatrics4.123 ratingsMcLaren Macomb-Clinton Township Pediatrics - 22500 Metropolitan Pkwy, Clinton Twp, MIMap Marker+Leaflet|OpenStreetMapcontributors"
+        "Family Medicine Internal Medicine Obstetrics & Gynecology Cardiology Orthopedic Surgery General Surgery Neurology Gastroenterology Urology Oncology Neurosurgery Endocrinology, Diabetes & Metabolism",
+        "Pediatric Urology Female Pelvic Medicine & Reconstructive Surgery Nursing (Nurse Practitioner) Obstetrics & Gynecology Pain Medicine",
+        "Family Medicine Internal Medicine Obstetrics & Gynecology Cardiology Orthopedic Surgery General Surgery Neurology Gastroenterology Urology Oncology Neurosurgery Endocrinology, Diabetes & Metabolism Maternal-Fetal Medicine Genetics Oncology Pediatric Medicine Nursing (Nurse Practitioner) Obstetrics & Gynecology, Voorhees  NJ Obstetrics & Gynecology, Hackensack  NJ Obstetrics & Gynecology, Morristown  NJ Obstetrics & Gynecology, Newark  NJ Obstetrics & Gynecology, New Brunswick  NJ Obstetrics & Gynecology, Jersey City  NJ Obstetrics & Gynecology, Camden  NJ Obstetrics & Gynecology, West Orange  NJ Obstetrics & Gynecology, Englewood  NJ Obstetrics & Gynecology, Edison  NJ Obstetrics & Gynecology, Sewell  NJ"
       ],
-      "why_identified": "This theme was identified because 99 reviews (5.8% of all reviews) clustered together semantically. Reviews in this group average 3.4 stars vs the overall average of 3.6 stars (below average by 0.12 stars).",
-      "ml_importance": 0.012689388026801161,
-      "risk_score": 0.0085,
-      "confidence_score": 0.453,
+      "why_identified": "This theme was identified because 38 reviews (2.2% of all reviews) clustered together semantically. Reviews in this group average 3.4 stars vs the overall average of 3.6 stars (below average by 0.14 stars).",
+      "ml_importance": 0.00700625081616315,
+      "risk_score": 0.0022,
+      "confidence_score": 0.413,
       "suggested_kpis": [
         "Patient satisfaction score (1-10)",
         "Complaint volume (monthly)",
@@ -157,42 +158,66 @@
     },
     {
       "cluster_id": 6,
-      "theme": "Other: appointment, available, ave",
-      "review_count": 116,
-      "frequency_percentage": 6.74,
-      "average_rating": 2.949,
-      "rating_impact": -0.615,
+      "theme": "Emergency & Urgent Care",
+      "review_count": 38,
+      "frequency_percentage": 2.2,
+      "average_rating": 4.129,
+      "rating_impact": 0.539,
       "evidence_samples": [
-        "Know Before You GoExpand your knowledge with related news and articles.7 Must-Have Items for Your Migraine Attack ToolkitManaging Involuntary Laughing and Crying After Stroke7 Ways to Manage Chronic Pain With Multiple Sclerosis",
-        "7 Must-Have Items for Your Migraine Attack ToolkitManaging Involuntary Laughing and Crying After Stroke7 Ways to Manage Chronic Pain With Multiple Sclerosis",
-        "You May Also Like11 Complications of Migraine and How to Reduce Risk8 Tips for Alzheimers Disease Caregivers and FamiliesWhat Might Help Someone Stay Optimistic with Thyroid Eye Disease?"
+        "Compare Providers Show more Anesthesiologists Providers shown are based on Dr. Purdy's location and specialty.",
+        "Dr. Steven Quam, DO Specialty: Anesthesiology 5.0 ( 10 ratings ) View all ratings",
+        "Dr. Mohammad Iqbal, MD Specialty: Anesthesiology 4.9 ( 18 ratings ) View all ratings"
       ],
-      "why_identified": "This theme was identified because 116 reviews (6.7% of all reviews) clustered together semantically. Reviews in this group average 2.9 stars vs the overall average of 3.6 stars (below average by 0.61 stars).",
-      "ml_importance": 0.02475810699386633,
-      "risk_score": 0.1026,
-      "confidence_score": 0.424,
+      "why_identified": "This theme was identified because 38 reviews (2.2% of all reviews) clustered together semantically. Reviews in this group average 4.1 stars vs the overall average of 3.6 stars (above average by 0.54 stars).",
+      "ml_importance": 0.006564323033479701,
+      "risk_score": 0.0078,
+      "confidence_score": 0.382,
       "suggested_kpis": [
-        "Patient satisfaction score (1-10)",
-        "Complaint volume (monthly)",
-        "Net Promoter Score (NPS)"
+        "ER door-to-doctor time (minutes)",
+        "Left without being seen (LWBS) rate",
+        "ER patient satisfaction score",
+        "Triage accuracy rate (%)"
       ]
     },
     {
       "cluster_id": 7,
-      "theme": "Staff Attitude & Communication",
-      "review_count": 43,
-      "frequency_percentage": 2.5,
-      "average_rating": 4.026,
-      "rating_impact": 0.463,
+      "theme": "Facility & Cleanliness",
+      "review_count": 40,
+      "frequency_percentage": 2.31,
+      "average_rating": 2.959,
+      "rating_impact": -0.631,
       "evidence_samples": [
-        "Internal Medicine DoctorsFLPalm Beach, FLDr. Vicki Britton, MDPatient Favorite AwardDr. Vicki Britton, MDInternal Medicine4.1 Star RatingBased on 33 reviews4.1Star Rating(33 reviews)ReviewSaveDr. Vicki Britton, MD is an internist in Palm Beach, FL. She is affiliated with medical facilities such as HCA Florida JFK Hospital and Good Samaritan Medical Center. She is accepting new patients and telehealth appointments.4.1 Star RatingBased on 33 reviews4.1Star Rating(33 reviews)ReviewSaveCampazzi Concierge Medicine440 Royal Palm Way Ste 100Palm Beach, FL 33480Show Phone Number",
-        "Dr. Vicki Britton, MD is an internist in Palm Beach, FL. She is affiliated with medical facilities such as HCA Florida JFK Hospital and Good Samaritan Medical Center. She is accepting new patients and telehealth appointments.4.1 Star RatingBased on 33 reviews4.1Star Rating(33 reviews)ReviewSaveCampazzi Concierge Medicine440 Royal Palm Way Ste 100Palm Beach, FL 33480Show Phone Number",
-        "Dr. Vicki Britton, MD is an internist in Palm Beach, FL. She is affiliated with medical facilities such as HCA Florida JFK Hospital and Good Samaritan Medical Center. She is accepting new patients and telehealth appointments."
+        "Dr. John Tillett, MD Urology | 20+ years of experience 20+ years of experience Call Now",
+        "Dr. Tillett specializes in the area of Urology Explains Conditions Well Friendly Staff Easy Scheduling Telehealth Available Practices at Top Hospital",
+        "Neurogenic Bladder very high Dr. Tillett treats Neurogenic Bladder much more often than similar providers. Varicose Veins Genital very high Dr. Tillett treats Varicose Veins Genital much more often than similar providers. Neurogenic Bowel very high Dr. Tillett treats Neurogenic Bowel much more often than similar providers."
       ],
-      "why_identified": "This theme was identified because 43 reviews (2.5% of all reviews) clustered together semantically. Reviews in this group average 4.0 stars vs the overall average of 3.6 stars (above average by 0.46 stars).",
-      "ml_importance": 0.0036516221914995126,
-      "risk_score": 0.0042,
-      "confidence_score": 0.39,
+      "why_identified": "This theme was identified because 40 reviews (2.3% of all reviews) clustered together semantically. Reviews in this group average 3.0 stars vs the overall average of 3.6 stars (below average by 0.63 stars).",
+      "ml_importance": 0.012996756701960866,
+      "risk_score": 0.0189,
+      "confidence_score": 0.376,
+      "suggested_kpis": [
+        "Facility cleanliness HCAHPS score",
+        "Housekeeping compliance rate (%)",
+        "Patient-reported environmental rating",
+        "Infection control audit score"
+      ]
+    },
+    {
+      "cluster_id": 8,
+      "theme": "Staff Attitude & Communication",
+      "review_count": 922,
+      "frequency_percentage": 53.33,
+      "average_rating": 3.449,
+      "rating_impact": -0.141,
+      "evidence_samples": [
+        "He did not REALLY listen to my husband or admit that not every condition fits a textbook definition. He seemed fine to just let my husband suffer... something which he could have prevented by re-prescribing the biologic that he had originally prescribed and had been helping quite a bit!",
+        "The Dr has 2 Big Flaws:  1.  He doesn't give a crap about the patient's situation or pain, Zero Empathy is a bad trait for any Doc.  2.  His logic is flawed, he may know the \"textbook\" characteristics of a disease, but he does not understand that Arthritis is very complex and symptoms can vary...",
+        "One of my first visits Dr. Oparaeche starts the exam, as I lay on the table. Once he gets to my feet, he makes a comment about how curvy I was. I brushed it off as maybe a physical feature that could be causing some of my symptoms and he was just noting it. After a few appts, I was diagnosed, with..."
+      ],
+      "why_identified": "This theme was identified because 922 reviews (53.3% of all reviews) clustered together semantically. Reviews in this group average 3.4 stars vs the overall average of 3.6 stars (below average by 0.14 stars).",
+      "ml_importance": 0.18306093048131786,
+      "risk_score": 1.3765,
+      "confidence_score": 0.989,
       "suggested_kpis": [
         "Staff communication satisfaction score",
         "Patient complaint rate per 1000 visits",
@@ -201,64 +226,109 @@
       ]
     },
     {
-      "cluster_id": 8,
+      "cluster_id": 9,
       "theme": "Doctor Competence & Diagnosis",
-      "review_count": 955,
-      "frequency_percentage": 55.52,
-      "average_rating": 3.53,
-      "rating_impact": -0.034,
+      "review_count": 83,
+      "frequency_percentage": 4.8,
+      "average_rating": 4.517,
+      "rating_impact": 0.927,
       "evidence_samples": [
-        "ReplyFlagHe did not REALLY listen to my husband or admit that not every condition fits a textbook definition. He seemed fine to just let my husband suffer. something which he could have prevented by re-prescribing the biologic that he had originally prescribed and had been helping quite a bit!More detailsHelpfulJ McGee Aug 11, 2021Post a ResponseAre you Dr. Oparaeche?YesNo",
-        "ReplyFlagHe did not REALLY listen to my husband or admit that not every condition fits a textbook definition. He seemed fine to just let my husband suffer. something which he could have prevented by re-prescribing the biologic that he had originally prescribed and had been helping quite a bit!More detailsHelpfulJ McGee Aug 11, 2021",
-        "He did not REALLY listen to my husband or admit that not every condition fits a textbook definition. He seemed fine to just let my husband suffer. something which he could have prevented by re-prescribing the biologic that he had originally prescribed and had been helping quite a bit!"
+        "Great primary physician I’m very happy that I found a primary doctor that actually listened. Office staff, efficient, and courteous. Dr. Britton, very thorough and attentive. Would highly recommend.",
+        "biography Michael Lawless, MLADC is a social worker in Concord, NH. He is accepting new patients.",
+        "Dr. Michelle Draeb, MD Family Medicine | 30+ years of experience 30+ years of experience"
       ],
-      "why_identified": "This theme was identified because 955 reviews (55.5% of all reviews) clustered together semantically. Reviews in this group average 3.5 stars vs the overall average of 3.6 stars (below average by 0.03 stars).",
-      "ml_importance": 0.06286230913903032,
-      "risk_score": 0.1187,
-      "confidence_score": 0.997,
+      "why_identified": "This theme was identified because 83 reviews (4.8% of all reviews) clustered together semantically. Reviews in this group average 4.5 stars vs the overall average of 3.6 stars (above average by 0.93 stars).",
+      "ml_importance": 0.0484336235308956,
+      "risk_score": 0.2155,
+      "confidence_score": 0.38,
       "suggested_kpis": [
         "Patient trust in physician score",
         "Diagnostic accuracy rate (QA audits)",
         "30-day readmission rate",
         "Patient satisfaction: physician (HCAHPS)"
       ]
-    }
-  ],
-  "improvement_roadmap": [
-    {
-      "priority": 1,
-      "theme": "Doctor Competence & Diagnosis",
-      "effort_bucket": "High-effort improvement",
-      "expected_rating_lift": 0.019,
-      "confidence": "Medium",
-      "recommendation": "Invest in structural improvement for 'Doctor Competence & Diagnosis'. Requires process redesign or capital investment. High impact when resolved: potential +0.02 star lift.",
-      "kpis_to_track": [
-        "Patient trust in physician score",
-        "Diagnostic accuracy rate (QA audits)",
-        "30-day readmission rate",
-        "Patient satisfaction: physician (HCAHPS)"
-      ]
     },
     {
-      "priority": 2,
-      "theme": "Other: appointment, available, ave",
-      "effort_bucket": "Quick win",
-      "expected_rating_lift": 0.041,
-      "confidence": "Medium",
-      "recommendation": "Address 'Other: appointment, available, ave' through targeted training and process review. Affects 6.7% of patients.",
-      "kpis_to_track": [
+      "cluster_id": 10,
+      "theme": "Other: acute, acute upper, brain",
+      "review_count": 60,
+      "frequency_percentage": 3.47,
+      "average_rating": 3.914,
+      "rating_impact": 0.324,
+      "evidence_samples": [
+        "Dr. Yarnell is affiliated with AdventHealth Parker Parker, a highly rated hospital.",
+        "Dr. Yarnell specializes in the area of Neurology Explains Conditions Well Friendly Staff Easy Scheduling Quiet Hospital Highly Recommended Hospital",
+        "Ataxia very high Dr. Yarnell treats Ataxia much more often than similar providers. Log-in to compare providers with MyHealthMatch All Headaches (incl. Migraine) very high Dr. Yarnell treats All Headaches (incl. Migraine) much more often than similar providers. Log-in to compare providers with MyHealthMatch Non-Traumatic Brain Injury very high Dr. Yarnell treats Non-Traumatic Brain Injury much more often than similar providers. Treatment Facility Outcomes AdventHealth Parker As expected Log-in to compare providers with MyHealthMatch Learn more about Non-Traumatic Brain Injury"
+      ],
+      "why_identified": "This theme was identified because 60 reviews (3.5% of all reviews) clustered together semantically. Reviews in this group average 3.9 stars vs the overall average of 3.6 stars (above average by 0.32 stars).",
+      "ml_importance": 0.0245039750106991,
+      "risk_score": 0.0275,
+      "confidence_score": 0.413,
+      "suggested_kpis": [
         "Patient satisfaction score (1-10)",
         "Complaint volume (monthly)",
         "Net Promoter Score (NPS)"
       ]
     },
     {
-      "priority": 3,
-      "theme": "Other: clinician, clinician services, coneurology",
+      "cluster_id": 11,
+      "theme": "Other: breath, britton, britton treats",
+      "review_count": 36,
+      "frequency_percentage": 2.08,
+      "average_rating": 3.078,
+      "rating_impact": -0.512,
+      "evidence_samples": [
+        "Compare Dr. Britton with Internal Medicine Doctors from HCA Florida JFK Hospital",
+        "Dr. Britton specializes in the areas of Internal Medicine & Obesity Medicine Claimed Explains Conditions Well Friendly Staff Telehealth Available Practices at Top Hospital Highly Recommended Hospital",
+        "Dr. Britton specializes in the areas of Internal Medicine & Obesity Medicine"
+      ],
+      "why_identified": "This theme was identified because 36 reviews (2.1% of all reviews) clustered together semantically. Reviews in this group average 3.1 stars vs the overall average of 3.6 stars (below average by 0.51 stars).",
+      "ml_importance": 0.012347605089250953,
+      "risk_score": 0.0131,
+      "confidence_score": 0.382,
+      "suggested_kpis": [
+        "Patient satisfaction score (1-10)",
+        "Complaint volume (monthly)",
+        "Net Promoter Score (NPS)"
+      ]
+    }
+  ],
+  "improvement_roadmap": [
+    {
+      "priority": 1,
+      "theme": "Staff Attitude & Communication",
       "effort_bucket": "Quick win",
-      "expected_rating_lift": 0.016,
+      "expected_rating_lift": 0.075,
+      "confidence": "High",
+      "recommendation": "Prioritize immediate operational improvements for 'Staff Attitude & Communication'. This affects 53.3% of patients and drags ratings down by 0.14 stars. Expected rating lift if resolved: +0.07 stars.",
+      "kpis_to_track": [
+        "Staff communication satisfaction score",
+        "Patient complaint rate per 1000 visits",
+        "Employee NPS (internal survey)",
+        "Mystery shopper rating: front desk"
+      ]
+    },
+    {
+      "priority": 2,
+      "theme": "Facility & Cleanliness",
+      "effort_bucket": "High-effort improvement",
+      "expected_rating_lift": 0.015,
       "confidence": "Medium",
-      "recommendation": "Address 'Other: clinician, clinician services, coneurology' through targeted training and process review. Affects 3.5% of patients.",
+      "recommendation": "Invest in structural improvement for 'Facility & Cleanliness'. Requires process redesign or capital investment. High impact when resolved: potential +0.01 star lift.",
+      "kpis_to_track": [
+        "Facility cleanliness HCAHPS score",
+        "Housekeeping compliance rate (%)",
+        "Patient-reported environmental rating",
+        "Infection control audit score"
+      ]
+    },
+    {
+      "priority": 3,
+      "theme": "Other: breath, britton, britton treats",
+      "effort_bucket": "Quick win",
+      "expected_rating_lift": 0.011,
+      "confidence": "Medium",
+      "recommendation": "Address 'Other: breath, britton, britton treats' through targeted training and process review. Affects 2.1% of patients.",
       "kpis_to_track": [
         "Patient satisfaction score (1-10)",
         "Complaint volume (monthly)",
@@ -267,11 +337,11 @@
     },
     {
       "priority": 4,
-      "theme": "Other: blue, blue cross, blue shield",
+      "theme": "Other: cardiology, cardiology orthopedic, clinician",
       "effort_bucket": "Quick win",
-      "expected_rating_lift": 0.007,
+      "expected_rating_lift": 0.003,
       "confidence": "Medium",
-      "recommendation": "Address 'Other: blue, blue cross, blue shield' through targeted training and process review. Affects 5.8% of patients.",
+      "recommendation": "Address 'Other: cardiology, cardiology orthopedic, clinician' through targeted training and process review. Affects 2.2% of patients.",
       "kpis_to_track": [
         "Patient satisfaction score (1-10)",
         "Complaint volume (monthly)",
@@ -280,25 +350,24 @@
     },
     {
       "priority": 5,
-      "theme": "Staff Attitude & Communication",
-      "effort_bucket": "Reinforce & monitor",
-      "expected_rating_lift": 0.0,
-      "confidence": "High",
-      "recommendation": "'Staff Attitude & Communication' is a growth driver averaging 4.0 stars. Protect and amplify this strength in marketing and operations.",
+      "theme": "Other: 10, 100, 100 agree",
+      "effort_bucket": "Quick win",
+      "expected_rating_lift": 0.001,
+      "confidence": "Medium",
+      "recommendation": "Address 'Other: 10, 100, 100 agree' through targeted training and process review. Affects 2.9% of patients.",
       "kpis_to_track": [
-        "Staff communication satisfaction score",
-        "Patient complaint rate per 1000 visits",
-        "Employee NPS (internal survey)",
-        "Mystery shopper rating: front desk"
+        "Patient satisfaction score (1-10)",
+        "Complaint volume (monthly)",
+        "Net Promoter Score (NPS)"
       ]
     },
     {
       "priority": 6,
-      "theme": "Other: 100, 100 star0, 1withwritten",
-      "effort_bucket": "Reinforce & monitor",
+      "theme": "Other: 10, 100, 100 agree",
+      "effort_bucket": "Quick win",
       "expected_rating_lift": 0.0,
-      "confidence": "High",
-      "recommendation": "'Other: 100, 100 star0, 1withwritten' is a growth driver averaging 3.9 stars. Protect and amplify this strength in marketing and operations.",
+      "confidence": "Medium",
+      "recommendation": "Address 'Other: 10, 100, 100 agree' through targeted training and process review. Affects 4.4% of patients.",
       "kpis_to_track": [
         "Patient satisfaction score (1-10)",
         "Complaint volume (monthly)",
@@ -307,24 +376,39 @@
     },
     {
       "priority": 7,
-      "theme": "Other: accepting, accepting new, affiliated",
+      "theme": "Doctor Competence & Diagnosis",
       "effort_bucket": "Reinforce & monitor",
       "expected_rating_lift": 0.0,
       "confidence": "High",
-      "recommendation": "'Other: accepting, accepting new, affiliated' is a growth driver averaging 3.9 stars. Protect and amplify this strength in marketing and operations.",
+      "recommendation": "'Doctor Competence & Diagnosis' is a growth driver averaging 4.5 stars. Protect and amplify this strength in marketing and operations.",
       "kpis_to_track": [
-        "Patient satisfaction score (1-10)",
-        "Complaint volume (monthly)",
-        "Net Promoter Score (NPS)"
+        "Patient trust in physician score",
+        "Diagnostic accuracy rate (QA audits)",
+        "30-day readmission rate",
+        "Patient satisfaction: physician (HCAHPS)"
       ]
     },
     {
       "priority": 8,
-      "theme": "Other: american, american board, applicable",
+      "theme": "Emergency & Urgent Care",
       "effort_bucket": "Reinforce & monitor",
       "expected_rating_lift": 0.0,
       "confidence": "High",
-      "recommendation": "'Other: american, american board, applicable' is a growth driver averaging 3.7 stars. Protect and amplify this strength in marketing and operations.",
+      "recommendation": "'Emergency & Urgent Care' is a growth driver averaging 4.1 stars. Protect and amplify this strength in marketing and operations.",
+      "kpis_to_track": [
+        "ER door-to-doctor time (minutes)",
+        "Left without being seen (LWBS) rate",
+        "ER patient satisfaction score",
+        "Triage accuracy rate (%)"
+      ]
+    },
+    {
+      "priority": 9,
+      "theme": "Other: acute, acute upper, brain",
+      "effort_bucket": "Reinforce & monitor",
+      "expected_rating_lift": 0.0,
+      "confidence": "High",
+      "recommendation": "'Other: acute, acute upper, brain' is a growth driver averaging 3.9 stars. Protect and amplify this strength in marketing and operations.",
       "kpis_to_track": [
         "Patient satisfaction score (1-10)",
         "Complaint volume (monthly)",
@@ -332,12 +416,38 @@
       ]
     },
     {
-      "priority": 9,
-      "theme": "Other: 2024top, 2024top nation, 2025",
+      "priority": 10,
+      "theme": "Other: 00, 00 00, 00 pm",
       "effort_bucket": "Reinforce & monitor",
       "expected_rating_lift": 0.0,
       "confidence": "High",
-      "recommendation": "'Other: 2024top, 2024top nation, 2025' is a growth driver averaging 3.6 stars. Protect and amplify this strength in marketing and operations.",
+      "recommendation": "'Other: 00, 00 00, 00 pm' is a growth driver averaging 3.8 stars. Protect and amplify this strength in marketing and operations.",
+      "kpis_to_track": [
+        "Patient satisfaction score (1-10)",
+        "Complaint volume (monthly)",
+        "Net Promoter Score (NPS)"
+      ]
+    },
+    {
+      "priority": 11,
+      "theme": "Other: 10, appointment, appointment guide",
+      "effort_bucket": "Reinforce & monitor",
+      "expected_rating_lift": 0.0,
+      "confidence": "High",
+      "recommendation": "'Other: 10, appointment, appointment guide' is a growth driver averaging 3.7 stars. Protect and amplify this strength in marketing and operations.",
+      "kpis_to_track": [
+        "Patient satisfaction score (1-10)",
+        "Complaint volume (monthly)",
+        "Net Promoter Score (NPS)"
+      ]
+    },
+    {
+      "priority": 12,
+      "theme": "Other: 79, 79 patients, average",
+      "effort_bucket": "Reinforce & monitor",
+      "expected_rating_lift": 0.0,
+      "confidence": "High",
+      "recommendation": "'Other: 79, 79 patients, average' is a growth driver averaging 3.6 stars. Protect and amplify this strength in marketing and operations.",
       "kpis_to_track": [
         "Patient satisfaction score (1-10)",
         "Complaint volume (monthly)",
@@ -345,5 +455,5 @@
       ]
     }
   ],
-  "generated_at": "2026-05-07T21:14:26.447146"
+  "generated_at": "2026-05-08T02:37:36.162697"
 }

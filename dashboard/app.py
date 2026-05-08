@@ -1,7 +1,7 @@
 """
 ClinsightAI — Production Dashboard
 NLP-Based Healthcare Review Intelligence Platform
-Hackathon Winner — CU Boulder DASA
+
 """
 
 import json
